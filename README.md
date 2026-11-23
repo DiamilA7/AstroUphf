@@ -42,9 +42,10 @@ Seule la classe `RapportMission` est une entité JPA.
 
 ## Diagramme UML
 
-![Main et toutes les classes rattachées](docs/diagramme-main.svg)
+![Vue d'ensemble : Main et toutes les classes rattachées](docs/diagramme-vue-ensemble.svg)
 
-- `docs/diagramme-main.svg` / `.png` : diagramme complet centré sur `Main` — les 31 types du package `fr.astrouphf`, leurs attributs et méthodes, l'héritage, les interfaces, les associations avec rôles et multiplicités, et les classes créées/utilisées par `Main` (flèches noires). Version éditable : `docs/diagramme-main.puml`.
+- `docs/diagramme-vue-ensemble.svg` / `.png` : vue d'ensemble lisible — `Main` en haut avec une flèche par package (et la liste des classes qu'il y crée), les 31 types en boîtes compactes, l'héritage, les interfaces et les associations avec multiplicités.
+- `docs/diagramme-main.svg` / `.png` : version complète — les 31 types avec tous leurs attributs et méthodes, les rôles des associations et chaque classe créée par `Main`. Version éditable : `docs/diagramme-main.puml`.
 - `docs/architecture.puml` : diagramme conceptuel (packages, associations, multiplicités), écrit à la main.
 - `docs/diagramme-classes.puml` : diagramme de classes généré automatiquement depuis le code avec l'extension VS Code **LSP UML** (clic droit sur `src/main/java/fr/astrouphf` > LSP-UML > Class Diagram, puis *Save PlantUML Source*). Il contient les 32 types avec leurs attributs, méthodes et relations d'héritage/implémentation. Il est trop large pour l'aperçu intégré de LSP UML (limite 4096 px) : l'ouvrir avec l'extension PlantUML ou sur plantuml.com.
 
