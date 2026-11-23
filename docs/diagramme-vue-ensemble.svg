@@ -1,0 +1,238 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1420" viewBox="0 0 2000 1420" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs>
+<marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#495057" stroke-width="1.4"/></marker>
+<marker id="vee" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#98A2B3" stroke-width="1.5"/></marker>
+<marker id="veeMain" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="13" markerHeight="13" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L11,6 L1,11 Z" fill="#212529"/></marker>
+<filter id="sh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1B1F24" flood-opacity="0.13"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<text x="1000.0" y="52" text-anchor="middle" font-size="32" font-weight="700" fill="#212529">AstroUPHF — Main et ses classes</text>
+<rect x="898" y="234" width="204" height="112" rx="18" fill="#FFF4E6" stroke="#E8590C" stroke-opacity="0.3" stroke-width="1.3"/>
+<text x="916" y="261" font-size="13" font-weight="700" letter-spacing="1.2" fill="#E8590C">GESTION</text>
+<rect x="1366" y="229" width="519" height="122" rx="18" fill="#FFF9DB" stroke="#E67700" stroke-opacity="0.3" stroke-width="1.3"/>
+<text x="1384" y="256" font-size="13" font-weight="700" letter-spacing="1.2" fill="#E67700">SIMULATION</text>
+<rect x="186" y="234" width="288" height="112" rx="18" fill="#F1F3F5" stroke="#495057" stroke-opacity="0.3" stroke-width="1.3"/>
+<text x="204" y="261" font-size="13" font-weight="700" letter-spacing="1.2" fill="#495057">PERSISTANCE</text>
+<rect x="713" y="434" width="376" height="397" rx="18" fill="#FFF0F6" stroke="#C2255C" stroke-opacity="0.3" stroke-width="1.3"/>
+<text x="731" y="461" font-size="13" font-weight="700" letter-spacing="1.2" fill="#C2255C">MISSIONS</text>
+<rect x="40" y="429" width="641" height="402" rx="18" fill="#EBFBEE" stroke="#2B8A3E" stroke-opacity="0.3" stroke-width="1.3"/>
+<text x="58" y="456" font-size="13" font-weight="700" letter-spacing="1.2" fill="#2B8A3E">PERSONNES</text>
+<rect x="1289" y="429" width="582" height="402" rx="18" fill="#E7F5FF" stroke="#1971C2" stroke-opacity="0.3" stroke-width="1.3"/>
+<text x="1307" y="456" font-size="13" font-weight="700" letter-spacing="1.2" fill="#1971C2">ENGINS</text>
+<rect x="1056" y="914" width="677" height="367" rx="18" fill="#F3F0FF" stroke="#6741D9" stroke-opacity="0.3" stroke-width="1.3"/>
+<text x="1074" y="941" font-size="13" font-weight="700" letter-spacing="1.2" fill="#6741D9">MONDE</text>
+<rect x="409" y="909" width="487" height="372" rx="18" fill="#E3FAFC" stroke="#0C8599" stroke-opacity="0.3" stroke-width="1.3"/>
+<text x="427" y="936" font-size="13" font-weight="700" letter-spacing="1.2" fill="#0C8599">EXPLORATION</text>
+<path d="M545.0,640.0 Q490.0,640.0 435.0,640.0" fill="none" stroke="#98A2B3" stroke-width="1.4"/>
+<path d="M234.0,626.2 Q589.5,567.6 945.0,509.1" fill="none" stroke="#98A2B3" stroke-width="1.4"/>
+<path d="M435.0,627.6 Q690.0,570.0 945.0,512.4" fill="none" stroke="#98A2B3" stroke-width="1.4"/>
+<path d="M1519.1,755.0 Q1279.9,637.5 1040.7,520.0" fill="none" stroke="#98A2B3" stroke-width="1.4"/>
+<path d="M380.0,660.0 Q380.0,707.5 380.0,755.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M355.0,500.0 Q410.0,500.0 465.0,500.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1205.0,1110.0 Q1270.0,1110.0 1335.0,1110.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1150.0,1000.0 Q1150.0,1045.0 1150.0,1090.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1410.0,1130.0 Q1447.5,1167.5 1485.0,1205.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1371.7,1130.0 Q1337.3,1167.5 1302.9,1205.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1445.0,1110.0 Q1508.8,1110.0 1572.5,1110.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1566.7,805.0 Q1540.0,1005.0 1513.3,1205.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1625.0,780.0 Q1680.0,780.0 1735.0,780.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1575.3,805.0 Q1605.0,945.0 1634.7,1085.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M930.0,320.0 Q642.5,402.1 355.0,484.3" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1016.3,320.0 Q1225.6,590.7 1525.7,755.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1009.5,320.0 Q1158.0,622.8 1150.2,960.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1000.0,320.0 Q1000.0,400.0 1000.0,480.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M790.0,1135.0 Q790.0,1170.0 790.0,1205.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M857.0,1000.0 Q1096.0,1049.3 1335.0,1098.7" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M857.0,956.0 Q1186.0,874.8 1515.0,793.6" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M717.7,1005.0 Q650.0,1045.0 582.3,1085.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M765.8,1005.0 Q775.0,1045.0 784.2,1085.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1000.0,520.0 Q1000.0,637.5 1000.0,755.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1006.2,520.0 Q1075.0,740.0 1143.8,960.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1012.8,520.0 Q1195.0,805.0 1377.2,1090.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M990.0,520.0 Q881.2,737.5 772.5,955.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M945.0,507.0 Q773.6,521.2 632.9,620.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M975.3,520.0 Q910.6,572.5 845.8,625.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1568.5,300.0 Q1600.0,300.0 1631.5,300.0" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<path d="M1432.0,320.0 Q1240.0,400.0 1048.0,480.0" fill="none" stroke="#B0B8C1" stroke-width="1.3" stroke-dasharray="3 4" marker-end="url(#vee)"/>
+<path d="M373.9,320.0 Q618.3,424.0 791.8,625.0" fill="none" stroke="#B0B8C1" stroke-width="1.3" stroke-dasharray="3 4" marker-end="url(#vee)"/>
+<path d="M1655.7,620.0 Q1621.8,572.5 1587.9,525.0" fill="none" stroke="#495057" stroke-width="1.4" stroke-dasharray="7 4" marker-end="url(#tri)"/>
+<path d="M1684.3,620.0 Q1718.2,572.5 1752.1,525.0" fill="none" stroke="#495057" stroke-width="1.4" stroke-dasharray="7 4" marker-end="url(#tri)"/>
+<path d="M1484.3,620.0 Q1518.2,572.5 1552.1,525.0" fill="none" stroke="#495057" stroke-width="1.4" stroke-dasharray="7 4" marker-end="url(#tri)"/>
+<path d="M1455.7,620.0 Q1421.8,572.5 1387.9,525.0" fill="none" stroke="#495057" stroke-width="1.4" stroke-dasharray="7 4" marker-end="url(#tri)"/>
+<path d="M557.1,620.0 Q455.4,572.5 353.6,525.0" fill="none" stroke="#495057" stroke-width="1.5" marker-end="url(#tri)"/>
+<path d="M171.4,620.0 Q222.3,572.5 273.2,525.0" fill="none" stroke="#495057" stroke-width="1.5" marker-end="url(#tri)"/>
+<path d="M368.6,620.0 Q341.4,572.5 314.3,525.0" fill="none" stroke="#495057" stroke-width="1.5" marker-end="url(#tri)"/>
+<path d="M1655.7,660.0 Q1621.8,707.5 1587.9,755.0" fill="none" stroke="#495057" stroke-width="1.5" marker-end="url(#tri)"/>
+<path d="M1484.3,660.0 Q1518.2,707.5 1552.1,755.0" fill="none" stroke="#495057" stroke-width="1.5" marker-end="url(#tri)"/>
+<path d="M1100,125 H1945 Q1965,125 1965,145 V964.0 Q1965,984.0 1945,984.0 H1737.5" fill="none" stroke="#212529" stroke-width="2.2" marker-end="url(#veeMain)"/>
+<path d="M930,158.0 C930,218.0 380,339.0 380,425.0" fill="none" stroke="#212529" stroke-width="2.2" marker-end="url(#veeMain)"/>
+<path d="M1070,158.0 C1070,218.0 1610,139.0 1610,225.0" fill="none" stroke="#212529" stroke-width="2.2" marker-end="url(#veeMain)"/>
+<path d="M1055,158.0 C1055,228.0 1235,250 1235,360 S1570,359.0 1570,425.0" fill="none" stroke="#212529" stroke-width="2.2" marker-end="url(#veeMain)"/>
+<path d="M930,158.0 C930,218.0 330,144.0 330,230.0" fill="none" stroke="#212529" stroke-width="2.2" marker-end="url(#veeMain)"/>
+<path d="M1000,158.0 L1000,277.0" fill="none" stroke="#212529" stroke-width="2.2" marker-end="url(#veeMain)"/>
+<path d="M970,158.0 C970,248.0 870,200 870,340 S965.0,430 967.0,477.0" fill="none" stroke="#212529" stroke-width="2.2" marker-end="url(#veeMain)"/>
+<rect x="900.0" y="92.0" width="200" height="66" rx="14" fill="#212529" filter="url(#sh)"/>
+<text x="1000.0" y="123.0" text-anchor="middle" font-size="23" font-weight="700" fill="#fff">Main</text>
+<text x="1000.0" y="143.0" text-anchor="middle" font-size="12" fill="#ADB5BD">main(String[] args)</text>
+<rect x="212.0" y="280.0" width="236" height="40" rx="10" fill="#fff" stroke="#495057" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M222.0,280.0 H438.0 Q448.0,280.0 448.0,290.0 V285.0 H212.0 V290.0 Q212.0,280.0 222.0,280.0 Z" fill="#495057"/>
+<text x="330.0" y="307.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">RapportMissionRepository</text>
+<rect x="545.0" y="620.0" width="110" height="40" rx="10" fill="#fff" stroke="#2B8A3E" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M555.0,620.0 H645.0 Q655.0,620.0 655.0,630.0 V625.0 H545.0 V630.0 Q545.0,620.0 555.0,620.0 Z" fill="#2B8A3E"/>
+<text x="600.0" y="647.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">Cadet</text>
+<rect x="321.0" y="755.0" width="118" height="50" rx="10" fill="#fff" stroke="#2B8A3E" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M331.0,755.0 H429.0 Q439.0,755.0 439.0,765.0 V760.0 H321.0 V765.0 Q321.0,755.0 331.0,755.0 Z" fill="#2B8A3E"/>
+<text x="380.0" y="776.0" text-anchor="middle" font-size="10" fill="#2B8A3E">«enum»</text>
+<text x="380.0" y="794.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">Competence</text>
+<rect x="66.0" y="620.0" width="168" height="40" rx="10" fill="#fff" stroke="#2B8A3E" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M76.0,620.0 H224.0 Q234.0,620.0 234.0,630.0 V625.0 H66.0 V630.0 Q66.0,620.0 76.0,620.0 Z" fill="#2B8A3E"/>
+<text x="150.0" y="647.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">DirecteurMission</text>
+<rect x="465.0" y="475.0" width="110" height="50" rx="10" fill="#fff" stroke="#2B8A3E" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M475.0,475.0 H565.0 Q575.0,475.0 575.0,485.0 V480.0 H465.0 V485.0 Q465.0,475.0 475.0,475.0 Z" fill="#2B8A3E"/>
+<text x="520.0" y="496.0" text-anchor="middle" font-size="10" fill="#2B8A3E">«enum»</text>
+<text x="520.0" y="514.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">Genre</text>
+<rect x="325.0" y="620.0" width="110" height="40" rx="10" fill="#fff" stroke="#2B8A3E" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M335.0,620.0 H425.0 Q435.0,620.0 435.0,630.0 V625.0 H325.0 V630.0 Q325.0,620.0 335.0,620.0 Z" fill="#2B8A3E"/>
+<text x="380.0" y="647.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">Operateur</text>
+<rect x="245.0" y="475.0" width="110" height="50" rx="10" fill="#fff" stroke="#2B8A3E" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M255.0,475.0 H345.0 Q355.0,475.0 355.0,485.0 V480.0 H245.0 V485.0 Q245.0,475.0 255.0,475.0 Z" fill="#2B8A3E"/>
+<text x="300.0" y="496.0" text-anchor="middle" font-size="10" fill="#2B8A3E">«abstract»</text>
+<text x="300.0" y="514.0" text-anchor="middle" font-size="14" font-weight="700" font-style="italic" fill="#212529">Personne</text>
+<rect x="1095.0" y="1090.0" width="110" height="40" rx="10" fill="#fff" stroke="#6741D9" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1105.0,1090.0 H1195.0 Q1205.0,1090.0 1205.0,1100.0 V1095.0 H1095.0 V1100.0 Q1095.0,1090.0 1105.0,1090.0 Z" fill="#6741D9"/>
+<text x="1150.0" y="1117.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">Carte</text>
+<rect x="1082.5" y="960.0" width="135" height="40" rx="10" fill="#fff" stroke="#6741D9" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1092.5,960.0 H1207.5 Q1217.5,960.0 1217.5,970.0 V965.0 H1082.5 V970.0 Q1082.5,960.0 1092.5,960.0 Z" fill="#6741D9"/>
+<text x="1150.0" y="987.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">CorpsCeleste</text>
+<rect x="1572.5" y="1085.0" width="135" height="50" rx="10" fill="#fff" stroke="#6741D9" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1582.5,1085.0 H1697.5 Q1707.5,1085.0 1707.5,1095.0 V1090.0 H1572.5 V1095.0 Q1572.5,1085.0 1582.5,1085.0 Z" fill="#6741D9"/>
+<text x="1640.0" y="1106.0" text-anchor="middle" font-size="10" fill="#6741D9">«enum»</text>
+<text x="1640.0" y="1124.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">NiveauDanger</text>
+<rect x="1455.0" y="1205.0" width="110" height="50" rx="10" fill="#fff" stroke="#6741D9" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1465.0,1205.0 H1555.0 Q1565.0,1205.0 1565.0,1215.0 V1210.0 H1455.0 V1215.0 Q1455.0,1205.0 1465.0,1205.0 Z" fill="#6741D9"/>
+<text x="1510.0" y="1226.0" text-anchor="middle" font-size="10" fill="#6741D9">«record»</text>
+<text x="1510.0" y="1244.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">Position</text>
+<rect x="1217.0" y="1205.0" width="126" height="50" rx="10" fill="#fff" stroke="#6741D9" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1227.0,1205.0 H1333.0 Q1343.0,1205.0 1343.0,1215.0 V1210.0 H1217.0 V1215.0 Q1217.0,1205.0 1227.0,1205.0 Z" fill="#6741D9"/>
+<text x="1280.0" y="1226.0" text-anchor="middle" font-size="10" fill="#6741D9">«enum»</text>
+<text x="1280.0" y="1244.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">TypeTerrain</text>
+<rect x="1335.0" y="1090.0" width="110" height="40" rx="10" fill="#fff" stroke="#6741D9" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1345.0,1090.0 H1435.0 Q1445.0,1090.0 1445.0,1100.0 V1095.0 H1335.0 V1100.0 Q1335.0,1090.0 1345.0,1090.0 Z" fill="#6741D9"/>
+<text x="1390.0" y="1117.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">Zone</text>
+<rect x="1707.0" y="475.0" width="126" height="50" rx="10" fill="#fff" stroke="#1971C2" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1717.0,475.0 H1823.0 Q1833.0,475.0 1833.0,485.0 V480.0 H1707.0 V485.0 Q1707.0,475.0 1717.0,475.0 Z" fill="#1971C2"/>
+<text x="1770.0" y="496.0" text-anchor="middle" font-size="10" fill="#1971C2">«interface»</text>
+<text x="1770.0" y="514.0" text-anchor="middle" font-size="14" font-weight="700" font-style="italic" fill="#212529">Cartographe</text>
+<rect x="1511.0" y="475.0" width="118" height="50" rx="10" fill="#fff" stroke="#1971C2" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1521.0,475.0 H1619.0 Q1629.0,475.0 1629.0,485.0 V480.0 H1511.0 V485.0 Q1511.0,475.0 1521.0,475.0 Z" fill="#1971C2"/>
+<text x="1570.0" y="496.0" text-anchor="middle" font-size="10" fill="#1971C2">«interface»</text>
+<text x="1570.0" y="514.0" text-anchor="middle" font-size="14" font-weight="700" font-style="italic" fill="#212529">Deplacable</text>
+<rect x="1615.0" y="620.0" width="110" height="40" rx="10" fill="#fff" stroke="#1971C2" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1625.0,620.0 H1715.0 Q1725.0,620.0 1725.0,630.0 V625.0 H1615.0 V630.0 Q1615.0,620.0 1625.0,620.0 Z" fill="#1971C2"/>
+<text x="1670.0" y="647.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">Drone</text>
+<rect x="1515.0" y="755.0" width="110" height="50" rx="10" fill="#fff" stroke="#1971C2" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1525.0,755.0 H1615.0 Q1625.0,755.0 1625.0,765.0 V760.0 H1515.0 V765.0 Q1515.0,755.0 1525.0,755.0 Z" fill="#1971C2"/>
+<text x="1570.0" y="776.0" text-anchor="middle" font-size="10" fill="#1971C2">«abstract»</text>
+<text x="1570.0" y="794.0" text-anchor="middle" font-size="14" font-weight="700" font-style="italic" fill="#212529">Engin</text>
+<rect x="1735.0" y="755.0" width="110" height="50" rx="10" fill="#fff" stroke="#1971C2" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1745.0,755.0 H1835.0 Q1845.0,755.0 1845.0,765.0 V760.0 H1735.0 V765.0 Q1735.0,755.0 1745.0,755.0 Z" fill="#1971C2"/>
+<text x="1790.0" y="776.0" text-anchor="middle" font-size="10" fill="#1971C2">«enum»</text>
+<text x="1790.0" y="794.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">EtatEngin</text>
+<rect x="1315.0" y="475.0" width="110" height="50" rx="10" fill="#fff" stroke="#1971C2" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1325.0,475.0 H1415.0 Q1425.0,475.0 1425.0,485.0 V480.0 H1315.0 V485.0 Q1315.0,475.0 1325.0,475.0 Z" fill="#1971C2"/>
+<text x="1370.0" y="496.0" text-anchor="middle" font-size="10" fill="#1971C2">«interface»</text>
+<text x="1370.0" y="514.0" text-anchor="middle" font-size="14" font-weight="700" font-style="italic" fill="#212529">Preleveur</text>
+<rect x="1415.0" y="620.0" width="110" height="40" rx="10" fill="#fff" stroke="#1971C2" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1425.0,620.0 H1515.0 Q1525.0,620.0 1525.0,630.0 V625.0 H1415.0 V630.0 Q1415.0,620.0 1425.0,620.0 Z" fill="#1971C2"/>
+<text x="1470.0" y="647.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">Rover</text>
+<rect x="924.0" y="280.0" width="152" height="40" rx="10" fill="#fff" stroke="#E8590C" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M934.0,280.0 H1066.0 Q1076.0,280.0 1076.0,290.0 V285.0 H924.0 V290.0 Q924.0,280.0 934.0,280.0 Z" fill="#E8590C"/>
+<text x="1000.0" y="307.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">AgenceSpatiale</text>
+<rect x="727.0" y="1085.0" width="126" height="50" rx="10" fill="#fff" stroke="#0C8599" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M737.0,1085.0 H843.0 Q853.0,1085.0 853.0,1095.0 V1090.0 H727.0 V1095.0 Q727.0,1085.0 737.0,1085.0 Z" fill="#0C8599"/>
+<text x="790.0" y="1106.0" text-anchor="middle" font-size="10" fill="#0C8599">«record»</text>
+<text x="790.0" y="1124.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">Echantillon</text>
+<rect x="663.0" y="955.0" width="194" height="50" rx="10" fill="#fff" stroke="#0C8599" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M673.0,955.0 H847.0 Q857.0,955.0 857.0,965.0 V960.0 H663.0 V965.0 Q663.0,955.0 673.0,955.0 Z" fill="#0C8599"/>
+<text x="760.0" y="976.0" text-anchor="middle" font-size="10" fill="#0C8599">«record»</text>
+<text x="760.0" y="994.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">ResultatExploration</text>
+<rect x="435.0" y="1085.0" width="210" height="50" rx="10" fill="#fff" stroke="#0C8599" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M445.0,1085.0 H635.0 Q645.0,1085.0 645.0,1095.0 V1090.0 H435.0 V1095.0 Q435.0,1085.0 445.0,1085.0 Z" fill="#0C8599"/>
+<text x="540.0" y="1106.0" text-anchor="middle" font-size="10" fill="#0C8599">«enum»</text>
+<text x="540.0" y="1124.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">TypeActionExploration</text>
+<rect x="710.0" y="1205.0" width="160" height="50" rx="10" fill="#fff" stroke="#0C8599" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M720.0,1205.0 H860.0 Q870.0,1205.0 870.0,1215.0 V1210.0 H710.0 V1215.0 Q710.0,1205.0 720.0,1205.0 Z" fill="#0C8599"/>
+<text x="790.0" y="1226.0" text-anchor="middle" font-size="10" fill="#0C8599">«enum»</text>
+<text x="790.0" y="1244.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">TypeEchantillon</text>
+<rect x="937.0" y="755.0" width="126" height="50" rx="10" fill="#fff" stroke="#C2255C" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M947.0,755.0 H1053.0 Q1063.0,755.0 1063.0,765.0 V760.0 H937.0 V765.0 Q937.0,755.0 947.0,755.0 Z" fill="#C2255C"/>
+<text x="1000.0" y="776.0" text-anchor="middle" font-size="10" fill="#C2255C">«enum»</text>
+<text x="1000.0" y="794.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">EtatMission</text>
+<rect x="945.0" y="480.0" width="110" height="40" rx="10" fill="#fff" stroke="#C2255C" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M955.0,480.0 H1045.0 Q1055.0,480.0 1055.0,490.0 V485.0 H945.0 V490.0 Q945.0,480.0 955.0,480.0 Z" fill="#C2255C"/>
+<text x="1000.0" y="507.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">Mission</text>
+<rect x="739.0" y="625.0" width="152" height="50" rx="10" fill="#fff" stroke="#C2255C" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M749.0,625.0 H881.0 Q891.0,625.0 891.0,635.0 V630.0 H739.0 V635.0 Q739.0,625.0 749.0,625.0 Z" fill="#C2255C"/>
+<text x="815.0" y="646.0" text-anchor="middle" font-size="10" fill="#C2255C">«entity JPA»</text>
+<text x="815.0" y="664.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">RapportMission</text>
+<rect x="1631.5" y="275.0" width="227" height="50" rx="10" fill="#fff" stroke="#E67700" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1641.5,275.0 H1848.5 Q1858.5,275.0 1858.5,285.0 V280.0 H1631.5 V285.0 Q1631.5,275.0 1641.5,275.0 Z" fill="#E67700"/>
+<text x="1745.0" y="296.0" text-anchor="middle" font-size="10" fill="#E67700">«record»</text>
+<text x="1745.0" y="314.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">ConfigurationSimulation</text>
+<rect x="1391.5" y="280.0" width="177" height="40" rx="10" fill="#fff" stroke="#E67700" stroke-width="1.5" filter="url(#sh)"/>
+<path d="M1401.5,280.0 H1558.5 Q1568.5,280.0 1568.5,290.0 V285.0 H1391.5 V290.0 Q1391.5,280.0 1401.5,280.0 Z" fill="#E67700"/>
+<text x="1480.0" y="307.0" text-anchor="middle" font-size="14" font-weight="700" fill="#212529">SimulateurMission</text>
+<text x="450" y="633" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="847" y="540" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">*</text>
+<text x="876" y="543" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">0..1</text>
+<text x="1113" y="547" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">0..1</text>
+<text x="369" y="746" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">*</text>
+<text x="450" y="515" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="1317" y="1125" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">*</text>
+<text x="1139" y="1081" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="1467" y="1206" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="1304" y="1191" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="1555" y="1125" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="1510" y="1152" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="1720" y="795" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="1616" y="1052" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="432" y="455" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">*</text>
+<text x="1438" y="720" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">*</text>
+<text x="1138" y="870" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">*</text>
+<text x="989" y="462" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">*</text>
+<text x="779" y="1199" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="1266" y="1100" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="1426" y="831" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="596" y="1068" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="771" y="1080" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">0..1</text>
+<text x="989" y="726" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="1114" y="906" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="1317" y="1020" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">*</text>
+<text x="793" y="893" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">*</text>
+<text x="667" y="589" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">*</text>
+<text x="857" y="606" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">0..1</text>
+<text x="1623" y="315" text-anchor="middle" font-size="11" font-weight="600" fill="#7B8794">1</text>
+<text x="1248" y="394" font-size="11" font-style="italic" fill="#98A2B3">«exécute»</text>
+<text x="609" y="442" font-size="11" font-style="italic" fill="#98A2B3">«persiste»</text>
+<rect x="1752" y="1006" width="200" height="66" rx="12" fill="#212529"/>
+<text x="1852" y="1026" text-anchor="middle" font-size="11" fill="#fff">crée Carte, CorpsCeleste,</text>
+<text x="1852" y="1043" text-anchor="middle" font-size="11" fill="#fff">NiveauDanger, Position,</text>
+<text x="1852" y="1060" text-anchor="middle" font-size="11" fill="#fff">TypeTerrain, Zone</text>
+<g><rect x="236" y="392" width="288" height="22" rx="11" fill="#212529"/><text x="380" y="407" text-anchor="middle" font-size="11" fill="#fff">crée Competence, DirecteurMission, Genre, Operateur</text></g>
+<g><rect x="1478" y="192" width="265" height="22" rx="11" fill="#212529"/><text x="1610" y="207" text-anchor="middle" font-size="11" fill="#fff">crée ConfigurationSimulation, SimulateurMission</text></g>
+<g><rect x="1505" y="392" width="131" height="22" rx="11" fill="#212529"/><text x="1570" y="407" text-anchor="middle" font-size="11" fill="#fff">crée Drone, Engin, Rover</text></g>
+<g><rect x="250" y="197" width="160" height="22" rx="11" fill="#212529"/><text x="330" y="212" text-anchor="middle" font-size="11" fill="#fff">crée RapportMissionRepository</text></g>
+<rect x="40" y="1352" width="1920" height="44" rx="12" fill="#F8F9FA" stroke="#E9ECEF"/>
+<path d="M80,1374 L128,1374" fill="none" stroke="#212529" stroke-width="2.2" marker-end="url(#veeMain)"/>
+<text x="140" y="1379" font-size="13" fill="#495057">Main crée / utilise</text>
+<path d="M334.90999999999997,1374 L382.90999999999997,1374" fill="none" stroke="#495057" stroke-width="1.5" marker-end="url(#tri)"/>
+<text x="394.90999999999997" y="1379" font-size="13" fill="#495057">hérite de</text>
+<path d="M520.92,1374 L568.92,1374" fill="none" stroke="#495057" stroke-width="1.4" stroke-dasharray="7 4" marker-end="url(#tri)"/>
+<text x="580.92" y="1379" font-size="13" fill="#495057">implémente</text>
+<path d="M713.8199999999999,1374 L761.8199999999999,1374" fill="none" stroke="#98A2B3" stroke-width="1.4" marker-end="url(#vee)"/>
+<text x="773.8199999999999" y="1379" font-size="13" fill="#495057">association + multiplicité</text>
+<path d="M1016.9599999999999,1374 L1064.96,1374" fill="none" stroke="#98A2B3" stroke-width="1.4"/>
+<text x="1076.96" y="1379" font-size="13" fill="#495057">association dans les deux sens</text>
+<path d="M1347.6599999999999,1374 L1395.6599999999999,1374" fill="none" stroke="#B0B8C1" stroke-width="1.3" stroke-dasharray="3 4" marker-end="url(#vee)"/>
+<text x="1407.6599999999999" y="1379" font-size="13" fill="#495057">dépendance</text>
+</svg>
