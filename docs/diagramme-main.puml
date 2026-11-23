@@ -1,0 +1,382 @@
+@startuml AstroUPHF_Main
+title AstroUPHF — Main et toutes les classes rattachées
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam linetype ortho
+hide empty members
+
+class Main #DEE2E6 {
+  + {static} main(String[]) : void
+}
+package gestion #FFF4E5 {
+  class AgenceSpatiale {
+    + {static} MAX_MISSIONS_SIMULTANEES : int
+    - personnes : Map<Integer, Personne>
+    - engins : Map<Integer, Engin>
+    - corpsCelestes : Map<String, CorpsCeleste>
+    - missions : List<Mission>
+    - persisteurRapport : Consumer<RapportMission>
+    + ajouterPersonne(Personne) : void
+    + ajouterEngin(Engin) : void
+    + ajouterCorpsCeleste(CorpsCeleste) : void
+    + planifierMission(Mission) : void
+    + lancerMissionSuivante(SimulateurMission) : Optional<Future<?>>
+    + verifierConditionsDemarrage(Mission) : void
+    + promouvoirCadet(Cadet) : Operateur
+    + changerTuteur(Cadet, Operateur) : void
+    + getMissionsPlanifiees() : List<Mission>
+    + getMissionsTermineesParBudget() : List<Mission>
+    + getEnginsParEtat() : Map<EtatEngin, List<Engin>>
+    + getOperateursDisponibles() : List<Operateur>
+    + getOperateursOccupes() : List<Operateur>
+    + getZonesExploreesParInteret(CorpsCeleste) : List<Zone>
+    + getEchantillonsParType(Mission) : Map<TypeEchantillon, List<Echantillon>>
+    + getMissions() : List<Mission>
+    + getPersonnes() : List<Personne>
+    + getEngins() : List<Engin>
+    + getCorpsCelestes() : List<CorpsCeleste>
+  }
+}
+package missions #FFF0F6 {
+  enum EtatMission {
+    PLANIFIEE
+    EN_COURS
+    TERMINEE
+  }
+  class Mission {
+    - nom : String
+    - dateLancement : LocalDateTime
+    - budget : double
+    - etat : EtatMission
+    - corpsCeleste : CorpsCeleste
+    - directeur : DirecteurMission
+    - operateurs : Set<Operateur>
+    - engins : Set<Engin>
+    - zonesObjectifs : Set<Zone>
+    - resultats : List<ResultatExploration>
+    - cadetsParticipants : Set<Cadet>
+    - confirmationsReexploration : Set<ZoneEnginKey>
+    - rapport : RapportMission
+    + getNom() : String
+    + getDateLancement() : LocalDateTime
+    + getBudget() : double
+    + getEtat() : EtatMission
+    + getCorpsCeleste() : CorpsCeleste
+    + getDirecteur() : DirecteurMission
+    + getOperateurs() : Set<Operateur>
+    + getEngins() : Set<Engin>
+    + getZonesObjectifs() : Set<Zone>
+    + getResultats() : List<ResultatExploration>
+    + getCadetsParticipants() : Set<Cadet>
+    + getRapport() : RapportMission
+    + confirmerReexploration(Zone, Class<? extends Engin>) : void
+    + reexplorationAutorisee(Zone, Class<? extends Engin>) : boolean
+    + demarrer(Set<Cadet>) : void
+    + enregistrerResultat(ResultatExploration) : void
+    + getZonesExplorees() : Set<Zone>
+    + calculerTauxReussite() : double
+    + estReussie() : boolean
+    + terminer() : RapportMission
+  }
+  class RapportMission <<entity>> {
+    - id : Long
+    - nomMission : String
+    - dateCloture : LocalDateTime
+    - nomCorpsCeleste : String
+    - nbZonesExplorees : int
+    - nbEchantillons : int
+    - interetScientifiqueTotal : int
+    - reussite : boolean
+    - budget : double
+    + getId() : Long
+    + getNomMission() : String
+    + getDateCloture() : LocalDateTime
+    + getNomCorpsCeleste() : String
+    + getNbZonesExplorees() : int
+    + getNbEchantillons() : int
+    + getInteretScientifiqueTotal() : int
+    + isReussite() : boolean
+    + getBudget() : double
+  }
+}
+package personnes #EBFBEE {
+  class Cadet {
+    - tuteur : Operateur
+    - missionsReussies : int
+    + getTuteur() : Operateur
+    + getMissionsReussies() : int
+    + changerTuteur(Operateur) : void
+    + enregistrerMissionReussie() : void
+    + peutEtrePromu() : boolean
+  }
+  enum Competence {
+    PILOTAGE_ROVER
+    PILOTAGE_DRONE
+    GEOLOGIE
+    TELECOMMUNICATIONS
+    ENERGIE
+  }
+  class DirecteurMission {
+    - missionsDirigees : Set<Mission>
+    + ajouterMission(Mission) : void
+    + getMissionsDirigees() : Set<Mission>
+    + calculerBudgetMissionsReussies() : double
+  }
+  enum Genre {
+    MASCULIN
+    FEMININ
+    AUTRE
+  }
+  class Operateur {
+    - competences : EnumSet<Competence>
+    - missionEnCours : Mission
+    - cadetsEncadres : Set<Cadet>
+    + getCompetences() : Set<Competence>
+    + possedeCompetence(Competence) : boolean
+    + estDisponible() : boolean
+    + getMissionEnCours() : Mission
+    + affecterMission(Mission) : void
+    + libererMission() : void
+    + ajouterCadet(Cadet) : void
+    + retirerCadet(Cadet) : void
+    + getCadetsEncadres() : Set<Cadet>
+  }
+  abstract class Personne {
+    - id : int
+    - nom : String
+    - prenom : String
+    - genre : Genre
+    - telephone : String
+    + getId() : int
+    + getNom() : String
+    + getPrenom() : String
+    + getGenre() : Genre
+    + getTelephone() : String
+    + setTelephone(String) : void
+  }
+}
+package engins #E7F5FF {
+  interface Cartographe {
+    + cartographier(Zone, LocalDateTime) : ResultatExploration
+  }
+  interface Deplacable {
+    + deplacer(Position) : void
+  }
+  class Drone {
+    + deplacer(Position) : void
+    + cartographier(Zone, LocalDateTime) : ResultatExploration
+    + necessiteAtmosphere() : boolean
+    + competenceRequise() : Competence
+  }
+  abstract class Engin {
+    - id : int
+    - nom : String
+    - position : Position
+    - etat : EtatEngin
+    - missionEnCours : Mission
+    - resistanceDanger : NiveauDanger
+    + getId() : int
+    + getNom() : String
+    + getPosition() : Position
+    + getEtat() : EtatEngin
+    + getResistanceDanger() : NiveauDanger
+    + getMissionEnCours() : Mission
+    # changerPosition(Position) : void
+    + estDisponible() : boolean
+    + affecterMission(Mission) : void
+    + libererMission() : void
+    + mettreEnPanne() : void
+    + remettreEnService() : void
+    + peutAcceder(Zone) : boolean
+    + necessiteAtmosphere() : boolean
+    + {abstract} competenceRequise() : Competence
+  }
+  enum EtatEngin {
+    DISPONIBLE
+    EN_MISSION
+    EN_PANNE
+  }
+  interface Preleveur {
+    + prelever(Zone, Random, LocalDateTime) : ResultatExploration
+  }
+  class Rover {
+    + deplacer(Position) : void
+    + prelever(Zone, Random, LocalDateTime) : ResultatExploration
+    + competenceRequise() : Competence
+  }
+}
+package monde #F3F0FF {
+  class Carte {
+    - largeur : int
+    - hauteur : int
+    - zones : Zone[][]
+    + getLargeur() : int
+    + getHauteur() : int
+    + getZone(Position) : Zone
+    + getZones() : List<Zone>
+    + getZonesExplorees() : List<Zone>
+    + contient(Zone) : boolean
+  }
+  class CorpsCeleste {
+    - nom : String
+    - atmosphere : boolean
+    - carte : Carte
+    + getNom() : String
+    + possedeAtmosphere() : boolean
+    + getCarte() : Carte
+    + tauxExploration() : double
+  }
+  enum NiveauDanger {
+    FAIBLE
+    MODERE
+    ELEVE
+    EXTREME
+    - niveau : int
+    + estAccessibleAvec(NiveauDanger) : boolean
+  }
+  class Position <<record>> {
+    x : int
+    y : int
+  }
+  enum TypeTerrain {
+    PLAINE
+    CRATERE
+    FALAISE
+    GLACE
+  }
+  class Zone {
+    - position : Position
+    - typeTerrain : TypeTerrain
+    - interetScientifique : int
+    - niveauDanger : NiveauDanger
+    - explorationsReussies : Map<Class<? extends Engin>, Integer>
+    + getPosition() : Position
+    + getTypeTerrain() : TypeTerrain
+    + getInteretScientifique() : int
+    + getNiveauDanger() : NiveauDanger
+    + augmenterInteretScientifique(int) : void
+    + decouvrirVie() : void
+    + aDejaEteExploreePar(Class<? extends Engin>) : boolean
+    + getNombreExplorationsPar(Class<? extends Engin>) : int
+    + enregistrerExploration(Class<? extends Engin>) : void
+    + estExploree() : boolean
+    + getHistoriqueExplorations() : Map<Class<? extends Engin>, Integer>
+  }
+}
+package exploration #E6FCF5 {
+  class Echantillon <<record>> {
+    type : TypeEchantillon
+    masse : double
+  }
+  class ResultatExploration <<record>> {
+    zone : Zone
+    engin : Engin
+    action : TypeActionExploration
+    echantillon : Echantillon
+    date : LocalDateTime
+  }
+  enum TypeActionExploration {
+    PRELEVEMENT
+    CARTOGRAPHIE
+  }
+  enum TypeEchantillon {
+    ROCHE
+    GLACE
+    POUSSIERE
+  }
+}
+package simulation #FFF9DB {
+  class ConfigurationSimulation <<record>> {
+    tempsParZoneMillis : long
+    probabiliteExploration : double
+    probabilitePanne : double
+    probabiliteDecouverteVie : double
+    graineAleatoire : long
+    nombreThreads : int
+    + {static} parDefaut() : ConfigurationSimulation
+  }
+  class SimulateurMission {
+    - configuration : ConfigurationSimulation
+    - executor : ExecutorService
+    + lancerSimulation(Mission, Consumer<Mission>) : Future<?>
+    + close() : void
+  }
+}
+package persistance #F1F3F5 {
+  class RapportMissionRepository {
+    - factory : EntityManagerFactory
+    + enregistrer(RapportMission) : void
+    + trouverTous() : List<RapportMission>
+    + trouverParCorpsCeleste(String) : List<RapportMission>
+    + close() : void
+  }
+}
+
+Main ..> AgenceSpatiale : <<crée/utilise>>
+Main ..> Carte : <<crée/utilise>>
+Main ..> Competence : <<crée/utilise>>
+Main ..> ConfigurationSimulation : <<crée/utilise>>
+Main ..> CorpsCeleste : <<crée/utilise>>
+Main ..> DirecteurMission : <<crée/utilise>>
+Main ..> Drone : <<crée/utilise>>
+Main ..> Engin : <<crée/utilise>>
+Main ..> Genre : <<crée/utilise>>
+Main ..> Mission : <<crée/utilise>>
+Main ..> NiveauDanger : <<crée/utilise>>
+Main ..> Operateur : <<crée/utilise>>
+Main ..> Position : <<crée/utilise>>
+Main ..> RapportMissionRepository : <<crée/utilise>>
+Main ..> Rover : <<crée/utilise>>
+Main ..> SimulateurMission : <<crée/utilise>>
+Main ..> TypeTerrain : <<crée/utilise>>
+Main ..> Zone : <<crée/utilise>>
+Cadet --|> Personne
+DirecteurMission --|> Personne
+Operateur --|> Personne
+Zone ..> Engin : <<compte les explorations par type>>
+Drone --|> Engin
+Drone ..|> Deplacable
+Drone ..|> Cartographe
+Rover --|> Engin
+Rover ..|> Deplacable
+Rover ..|> Preleveur
+AgenceSpatiale ..> RapportMission : <<archive via Consumer>>
+Cadet "*" -- "1" Operateur : tuteur / cadetsEncadres
+DirecteurMission "1" -- "*" Mission : missionsDirigees / directeur
+Operateur --> "*" Competence : competences
+Operateur "*" -- "0..1" Mission : missionEnCours / operateurs
+Personne --> "1" Genre : genre
+Carte --> "*" Zone : zones
+CorpsCeleste --> "1" Carte : carte
+Zone --> "1" Position : position
+Zone --> "1" TypeTerrain : typeTerrain
+Zone --> "1" NiveauDanger : niveauDanger
+Engin --> "1" Position : position
+Engin --> "1" EtatEngin : etat
+Engin "*" -- "0..1" Mission : missionEnCours / engins
+Engin --> "1" NiveauDanger : resistanceDanger
+AgenceSpatiale --> "*" Personne : personnes
+AgenceSpatiale --> "*" Engin : engins
+AgenceSpatiale --> "*" CorpsCeleste : corpsCelestes
+AgenceSpatiale --> "*" Mission : missions
+Echantillon --> "1" TypeEchantillon : type
+ResultatExploration --> "1" Zone : zone
+ResultatExploration --> "1" Engin : engin
+ResultatExploration --> "1" TypeActionExploration : action
+ResultatExploration --> "0..1" Echantillon : echantillon
+Mission --> "1" EtatMission : etat
+Mission --> "1" CorpsCeleste : corpsCeleste
+Mission --> "*" Zone : zonesObjectifs
+Mission --> "*" ResultatExploration : resultats
+Mission --> "*" Cadet : cadetsParticipants
+Mission --> "0..1" RapportMission : rapport
+SimulateurMission --> "1" ConfigurationSimulation : configuration
+SimulateurMission ..> Mission : <<exécute>>
+AgenceSpatiale ..> SimulateurMission : <<lance via>>
+RapportMissionRepository ..> RapportMission : <<persiste (JPA/H2)>>
+Cartographe ..> ResultatExploration : <<produit>>
+Preleveur ..> ResultatExploration : <<produit>>
+Deplacable ..> Position : <<vers>>
+@enduml
