@@ -115,7 +115,7 @@ package missions {
 
 package gestion {
   class AgenceSpatiale {
-    + {static} MAX_MISSIONS_SIMULTANEES : int = 2
+    + {static} MAX_MISSIONS_SIMULTANEES : int = 3
   }
   AgenceSpatiale o-- "*" Personne
   AgenceSpatiale o-- "*" Engin

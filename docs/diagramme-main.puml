@@ -315,21 +315,26 @@ package persistance #F1F3F5 {
 }
 
 Main ..> AgenceSpatiale : <<crée/utilise>>
+Main ..> Cadet : <<crée/utilise>>
 Main ..> Carte : <<crée/utilise>>
 Main ..> Competence : <<crée/utilise>>
 Main ..> ConfigurationSimulation : <<crée/utilise>>
 Main ..> CorpsCeleste : <<crée/utilise>>
 Main ..> DirecteurMission : <<crée/utilise>>
 Main ..> Drone : <<crée/utilise>>
+Main ..> Echantillon : <<crée/utilise>>
 Main ..> Engin : <<crée/utilise>>
+Main ..> EtatEngin : <<crée/utilise>>
 Main ..> Genre : <<crée/utilise>>
 Main ..> Mission : <<crée/utilise>>
 Main ..> NiveauDanger : <<crée/utilise>>
 Main ..> Operateur : <<crée/utilise>>
 Main ..> Position : <<crée/utilise>>
+Main ..> RapportMission : <<crée/utilise>>
 Main ..> RapportMissionRepository : <<crée/utilise>>
 Main ..> Rover : <<crée/utilise>>
 Main ..> SimulateurMission : <<crée/utilise>>
+Main ..> TypeEchantillon : <<crée/utilise>>
 Main ..> TypeTerrain : <<crée/utilise>>
 Main ..> Zone : <<crée/utilise>>
 Cadet --|> Personne
