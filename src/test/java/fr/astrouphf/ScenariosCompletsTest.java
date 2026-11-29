@@ -672,4 +672,699 @@ class ScenariosCompletsTest {
             }
         }
     }
+
+    // =====================================================================================
+    /**
+     * Section 8 : tous les cas limites, y compris les plus « bêtes ».
+     * Chaque validation, chaque message d'erreur et chaque accesseur est appelé au moins une fois.
+     */
+    @Nested
+    @DisplayName("8. Tous les cas limites (même les plus bêtes)")
+    class CasLimites {
+
+        private final LocalDateTime maintenant = LocalDateTime.now();
+
+        // ------------------------------------------------------------------ personnes
+        @Nested
+        @DisplayName("8.1 Personnes")
+        class LimitesPersonnes {
+
+            @Test
+            @DisplayName("chaque champ d'une personne est obligatoire")
+            void champsObligatoires() {
+                assertAll(
+                        () -> assertThrows(IllegalArgumentException.class,
+                                () -> new DirecteurMission(0, "N", "P", Genre.AUTRE, "06")),
+                        () -> assertThrows(IllegalArgumentException.class,
+                                () -> new DirecteurMission(-5, "N", "P", Genre.AUTRE, "06")),
+                        () -> assertThrows(IllegalArgumentException.class,
+                                () -> new DirecteurMission(1, "   ", "P", Genre.AUTRE, "06")),
+                        () -> assertThrows(IllegalArgumentException.class,
+                                () -> new DirecteurMission(1, "N", null, Genre.AUTRE, "06")),
+                        () -> assertThrows(NullPointerException.class,
+                                () -> new DirecteurMission(1, "N", "P", null, "06")),
+                        () -> assertThrows(IllegalArgumentException.class,
+                                () -> new DirecteurMission(1, "N", "P", Genre.AUTRE, "")));
+            }
+
+            @Test
+            @DisplayName("les espaces autour du nom sont retirés, et les accesseurs renvoient les bonnes valeurs")
+            void accesseursPersonne() {
+                DirecteurMission d = new DirecteurMission(7, "  Martin ", " Alice", Genre.FEMININ, " 0611 ");
+                assertAll(
+                        () -> assertEquals(7, d.getId()),
+                        () -> assertEquals("Martin", d.getNom()),
+                        () -> assertEquals("Alice", d.getPrenom()),
+                        () -> assertEquals(Genre.FEMININ, d.getGenre()),
+                        () -> assertEquals("0611", d.getTelephone()));
+            }
+
+            @Test
+            @DisplayName("le téléphone peut changer, mais pas devenir vide")
+            void changerTelephone() {
+                u.opRover.setTelephone("0799999999");
+                assertEquals("0799999999", u.opRover.getTelephone());
+                assertThrows(IllegalArgumentException.class, () -> u.opRover.setTelephone("  "));
+                assertEquals("0799999999", u.opRover.getTelephone(), "l'ancienne valeur est conservée");
+            }
+
+            @Test
+            @DisplayName("opérateur : compétences nulles refusées, liste de compétences non modifiable")
+            void operateurCompetences() {
+                assertThrows(IllegalArgumentException.class,
+                        () -> new Operateur(80, "N", "P", Genre.AUTRE, "06", null));
+                assertTrue(u.opRover.possedeCompetence(Competence.GEOLOGIE));
+                assertFalse(u.opRover.possedeCompetence(Competence.ENERGIE));
+                assertThrows(UnsupportedOperationException.class,
+                        () -> u.opRover.getCompetences().add(Competence.ENERGIE));
+            }
+
+            @Test
+            @DisplayName("opérateur : pas de mission nulle, pas deux missions, pas de cadet nul")
+            void operateurAffectations() {
+                Mission mission = new Mission("Directe", maintenant, 1, u.mars, u.directeur,
+                        Set.of(u.opRover), Set.of(u.rover), u.zones(u.mars, 0, 0));
+                assertNull(u.opRover.getMissionEnCours());
+                assertThrows(IllegalArgumentException.class, () -> u.opRover.affecterMission(null));
+                u.opRover.affecterMission(mission);
+                assertSame(mission, u.opRover.getMissionEnCours());
+                assertThrows(IllegalStateException.class, () -> u.opRover.affecterMission(mission));
+                u.opRover.libererMission();
+                assertTrue(u.opRover.estDisponible());
+                assertThrows(IllegalArgumentException.class, () -> u.opRover.ajouterCadet(null));
+            }
+
+            @Test
+            @DisplayName("cadet : redonner le même tuteur ne change rien, un tuteur nul est refusé")
+            void cadetMemeTuteur() {
+                Cadet emma = new Cadet(20, "Roux", "Emma", Genre.FEMININ, "06", u.opRover);
+                u.agence.ajouterPersonne(emma);
+                emma.changerTuteur(u.opRover);
+                assertSame(u.opRover, emma.getTuteur());
+                assertEquals(1, u.opRover.getCadetsEncadres().size());
+                assertThrows(NullPointerException.class, () -> emma.changerTuteur(null));
+                assertFalse(emma.peutEtrePromu());
+            }
+
+            @Test
+            @DisplayName("directeur : pas de mission nulle, et la liste de ses missions est consultable")
+            void directeurMissions() {
+                assertThrows(IllegalArgumentException.class, () -> u.directeur.ajouterMission(null));
+                assertTrue(u.directeur.getMissionsDirigees().isEmpty());
+                Mission m = u.planifier("Dirigée", 10, u.mars, Set.of(u.opRover), Set.of(u.rover), u.zones(u.mars, 0, 0));
+                assertEquals(Set.of(m), u.directeur.getMissionsDirigees());
+                assertEquals(0, u.directeur.calculerBudgetMissionsReussies(), "pas encore réussie");
+            }
+        }
+
+        // ------------------------------------------------------------------ engins
+        @Nested
+        @DisplayName("8.2 Engins")
+        class LimitesEngins {
+
+            @Test
+            @DisplayName("un engin doit avoir un id positif, un nom, une position et une résistance")
+            void champsEngin() {
+                Position p = new Position(0, 0);
+                assertAll(
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Rover(0, "R", p, NiveauDanger.FAIBLE)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Rover(1, " ", p, NiveauDanger.FAIBLE)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Drone(1, null, p, NiveauDanger.FAIBLE)),
+                        () -> assertThrows(NullPointerException.class, () -> new Drone(1, "D", null, NiveauDanger.FAIBLE)),
+                        () -> assertThrows(NullPointerException.class, () -> new Rover(1, "R", p, null)));
+            }
+
+            @Test
+            @DisplayName("accesseurs d'un engin neuf")
+            void accesseursEngin() {
+                assertAll(
+                        () -> assertEquals(101, u.rover.getId()),
+                        () -> assertEquals("Curiosity", u.rover.getNom()),
+                        () -> assertEquals(new Position(0, 0), u.rover.getPosition()),
+                        () -> assertEquals(EtatEngin.DISPONIBLE, u.rover.getEtat()),
+                        () -> assertEquals(NiveauDanger.EXTREME, u.rover.getResistanceDanger()),
+                        () -> assertNull(u.rover.getMissionEnCours()),
+                        () -> assertFalse(u.rover.necessiteAtmosphere()),
+                        () -> assertTrue(u.drone.necessiteAtmosphere()),
+                        () -> assertEquals(Competence.PILOTAGE_ROVER, u.rover.competenceRequise()),
+                        () -> assertEquals(Competence.PILOTAGE_DRONE, u.drone.competenceRequise()));
+            }
+
+            @Test
+            @DisplayName("on ne répare pas un engin encore affecté à une mission")
+            void reparerEnginAffecte() {
+                Mission m = new Mission("Panne en route", maintenant, 1, u.mars, u.directeur,
+                        Set.of(u.opRover), Set.of(u.rover), u.zones(u.mars, 0, 0));
+                u.rover.affecterMission(m);
+                assertSame(m, u.rover.getMissionEnCours());
+                u.rover.mettreEnPanne();
+                assertThrows(IllegalStateException.class, u.rover::remettreEnService);
+                u.rover.libererMission();
+                assertEquals(EtatEngin.EN_PANNE, u.rover.getEtat(), "libérer ne répare pas");
+                u.rover.remettreEnService();
+                assertTrue(u.rover.estDisponible());
+            }
+
+            @Test
+            @DisplayName("affecter une mission nulle est refusé ; une zone nulle n'est jamais accessible")
+            void valeursNulles() {
+                assertThrows(NullPointerException.class, () -> u.rover.affecterMission(null));
+                assertFalse(u.rover.peutAcceder(null));
+                assertFalse(NiveauDanger.FAIBLE.estAccessibleAvec(null));
+            }
+
+            @Test
+            @DisplayName("se déplacer change la position mais n'explore rien")
+            void deplacementSansExploration() {
+                Zone cible = u.mars.getCarte().getZone(new Position(2, 2));
+                u.drone.deplacer(cible.getPosition());
+                assertEquals(cible.getPosition(), u.drone.getPosition());
+                assertFalse(cible.estExploree());
+                assertThrows(NullPointerException.class, () -> u.drone.deplacer(null));
+            }
+        }
+
+        // ------------------------------------------------------------------ monde
+        @Nested
+        @DisplayName("8.3 Monde : positions, zones, cartes, corps célestes")
+        class LimitesMonde {
+
+            @Test
+            @DisplayName("une position ne peut pas être négative")
+            void positionNegative() {
+                assertThrows(IllegalArgumentException.class, () -> new Position(-1, 0));
+                assertThrows(IllegalArgumentException.class, () -> new Position(0, -1));
+                assertEquals(new Position(2, 3), new Position(2, 3), "deux positions égales sont égales");
+            }
+
+            @ParameterizedTest(name = "un intérêt de {0} est refusé")
+            @ValueSource(ints = {-1, 11, 100})
+            void interetInvalide(int interet) {
+                assertThrows(IllegalArgumentException.class,
+                        () -> new Zone(new Position(0, 0), TypeTerrain.PLAINE, interet));
+            }
+
+            @Test
+            @DisplayName("zone : valeurs obligatoires, danger FAIBLE par défaut, accesseurs")
+            void zoneChamps() {
+                Zone z = new Zone(new Position(1, 1), TypeTerrain.GLACE, 4);
+                assertAll(
+                        () -> assertEquals(NiveauDanger.FAIBLE, z.getNiveauDanger()),
+                        () -> assertEquals(TypeTerrain.GLACE, z.getTypeTerrain()),
+                        () -> assertEquals(4, z.getInteretScientifique()),
+                        () -> assertTrue(z.getHistoriqueExplorations().isEmpty()),
+                        () -> assertThrows(NullPointerException.class, () -> new Zone(null, TypeTerrain.GLACE, 4)),
+                        () -> assertThrows(NullPointerException.class, () -> new Zone(new Position(0, 0), null, 4)),
+                        () -> assertThrows(NullPointerException.class,
+                                () -> new Zone(new Position(0, 0), TypeTerrain.GLACE, 4, null)));
+            }
+
+            @Test
+            @DisplayName("l'intérêt monte avec les découvertes mais plafonne à 10, et ne baisse jamais")
+            void interetPlafonne() {
+                Zone z = new Zone(new Position(0, 0), TypeTerrain.CRATERE, 8);
+                z.augmenterInteretScientifique(0);
+                assertEquals(8, z.getInteretScientifique());
+                z.augmenterInteretScientifique(5);
+                assertEquals(10, z.getInteretScientifique());
+                assertThrows(IllegalArgumentException.class, () -> z.augmenterInteretScientifique(-1));
+            }
+
+            @Test
+            @DisplayName("l'historique d'une zone compte les explorations et n'est pas modifiable de l'extérieur")
+            void historiqueZone() {
+                Zone z = new Zone(new Position(0, 0), TypeTerrain.PLAINE, 1);
+                z.enregistrerExploration(Rover.class);
+                z.enregistrerExploration(Rover.class);
+                assertEquals(2, z.getNombreExplorationsPar(Rover.class));
+                assertEquals(0, z.getNombreExplorationsPar(Drone.class));
+                assertEquals(Map.of(Rover.class, 2), z.getHistoriqueExplorations());
+                assertThrows(UnsupportedOperationException.class,
+                        () -> z.getHistoriqueExplorations().put(Drone.class, 1));
+                assertThrows(NullPointerException.class, () -> z.enregistrerExploration(null));
+            }
+
+            @Test
+            @DisplayName("une carte doit être non vide, rectangulaire, sans trou, et chaque zone à sa place")
+            void carteInvalide() {
+                Zone a = new Zone(new Position(0, 0), TypeTerrain.PLAINE, 1);
+                Zone b = new Zone(new Position(1, 0), TypeTerrain.PLAINE, 1);
+                Zone c = new Zone(new Position(0, 1), TypeTerrain.PLAINE, 1);
+                assertAll(
+                        () -> assertThrows(NullPointerException.class, () -> new Carte(null)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Carte(new Zone[0][0])),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Carte(new Zone[][]{null})),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Carte(new Zone[][]{{}})),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Carte(new Zone[][]{{a, b}, {c}})),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Carte(new Zone[][]{{a, b}, null})),
+                        () -> assertThrows(NullPointerException.class, () -> new Carte(new Zone[][]{{a, null}})),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Carte(new Zone[][]{{b}})));
+            }
+
+            @Test
+            @DisplayName("carte : dimensions, accès hors limites, appartenance d'une zone")
+            void carteAcces() {
+                Carte carte = u.mars.getCarte();
+                assertEquals(4, carte.getLargeur());
+                assertEquals(4, carte.getHauteur());
+                assertEquals(16, carte.getZones().size());
+                assertThrows(IndexOutOfBoundsException.class, () -> carte.getZone(new Position(4, 0)));
+                assertThrows(IndexOutOfBoundsException.class, () -> carte.getZone(new Position(0, 4)));
+                assertThrows(NullPointerException.class, () -> carte.getZone(null));
+                assertFalse(carte.contient(null));
+                assertFalse(carte.contient(u.lune.getCarte().getZone(new Position(0, 0))), "zone de la Lune");
+                assertFalse(carte.contient(new Zone(new Position(9, 9), TypeTerrain.PLAINE, 1)), "hors limites");
+                assertThrows(UnsupportedOperationException.class, () -> carte.getZones().clear());
+            }
+
+            @Test
+            @DisplayName("corps céleste : nom obligatoire, carte obligatoire, atmosphère")
+            void corpsCeleste() {
+                Carte carte = u.lune.getCarte();
+                assertThrows(IllegalArgumentException.class, () -> new CorpsCeleste(" ", true, carte));
+                assertThrows(IllegalArgumentException.class, () -> new CorpsCeleste(null, true, carte));
+                assertThrows(NullPointerException.class, () -> new CorpsCeleste("Europe", true, null));
+                assertTrue(u.mars.possedeAtmosphere());
+                assertFalse(u.lune.possedeAtmosphere());
+                assertEquals("Mars", u.mars.getNom());
+            }
+        }
+
+        // ------------------------------------------------------------------ exploration
+        @Nested
+        @DisplayName("8.4 Résultats et échantillons")
+        class LimitesExploration {
+
+            @Test
+            @DisplayName("un échantillon a un type et une masse strictement positive")
+            void echantillon() {
+                assertAll(
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Echantillon(TypeEchantillon.ROCHE, 0)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Echantillon(TypeEchantillon.ROCHE, -2)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Echantillon(TypeEchantillon.ROCHE, Double.NaN)),
+                        () -> assertThrows(NullPointerException.class, () -> new Echantillon(null, 1)),
+                        () -> assertEquals(3.5, new Echantillon(TypeEchantillon.GLACE, 3.5).masse()));
+            }
+
+            @Test
+            @DisplayName("un prélèvement a forcément un échantillon, une cartographie jamais")
+            void resultatCoherent() {
+                Zone z = u.mars.getCarte().getZone(new Position(0, 0));
+                Echantillon e = new Echantillon(TypeEchantillon.POUSSIERE, 2);
+                assertAll(
+                        () -> assertThrows(IllegalArgumentException.class, () -> new ResultatExploration(
+                                z, u.rover, TypeActionExploration.PRELEVEMENT, null, maintenant)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new ResultatExploration(
+                                z, u.drone, TypeActionExploration.CARTOGRAPHIE, e, maintenant)),
+                        () -> assertThrows(NullPointerException.class, () -> new ResultatExploration(
+                                null, u.rover, TypeActionExploration.PRELEVEMENT, e, maintenant)),
+                        () -> assertThrows(NullPointerException.class, () -> new ResultatExploration(
+                                z, null, TypeActionExploration.PRELEVEMENT, e, maintenant)),
+                        () -> assertThrows(NullPointerException.class, () -> new ResultatExploration(
+                                z, u.rover, null, e, maintenant)),
+                        () -> assertThrows(NullPointerException.class, () -> new ResultatExploration(
+                                z, u.rover, TypeActionExploration.PRELEVEMENT, e, null)));
+            }
+        }
+
+        // ------------------------------------------------------------------ missions
+        @Nested
+        @DisplayName("8.5 Missions")
+        class LimitesMissions {
+
+            private Mission nouvelle(Set<Zone> zones) {
+                return new Mission("Test", maintenant, 100, u.mars, u.directeur,
+                        Set.of(u.opPolyvalent), Set.of(u.rover, u.drone), zones);
+            }
+
+            @Test
+            @DisplayName("nom, budget, corps céleste et ensembles sont vérifiés à la création")
+            void creationMission() {
+                Set<Zone> z = u.zones(u.mars, 0, 0);
+                Set<Operateur> avecNull = new java.util.HashSet<>();
+                avecNull.add(null);
+                assertAll(
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Mission(" ", maintenant, 1,
+                                u.mars, u.directeur, Set.of(u.opRover), Set.of(u.rover), z)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Mission(null, maintenant, 1,
+                                u.mars, u.directeur, Set.of(u.opRover), Set.of(u.rover), z)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Mission("M", maintenant, -1,
+                                u.mars, u.directeur, Set.of(u.opRover), Set.of(u.rover), z)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Mission("M", maintenant, Double.NaN,
+                                u.mars, u.directeur, Set.of(u.opRover), Set.of(u.rover), z)),
+                        () -> assertThrows(NullPointerException.class, () -> new Mission("M", null, 1,
+                                u.mars, u.directeur, Set.of(u.opRover), Set.of(u.rover), z)),
+                        () -> assertThrows(NullPointerException.class, () -> new Mission("M", maintenant, 1,
+                                null, u.directeur, Set.of(u.opRover), Set.of(u.rover), z)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Mission("M", maintenant, 1,
+                                u.mars, u.directeur, null, Set.of(u.rover), z)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new Mission("M", maintenant, 1,
+                                u.mars, u.directeur, avecNull, Set.of(u.rover), z)));
+            }
+
+            @Test
+            @DisplayName("une mission neuve est planifiée, sans résultat, et ses listes ne se modifient pas de l'extérieur")
+            void missionNeuve() {
+                Mission m = nouvelle(u.zones(u.mars, 0, 0));
+                assertAll(
+                        () -> assertEquals(EtatMission.PLANIFIEE, m.getEtat()),
+                        () -> assertEquals(" Test ".trim(), m.getNom()),
+                        () -> assertEquals(100, m.getBudget()),
+                        () -> assertSame(u.mars, m.getCorpsCeleste()),
+                        () -> assertNull(m.getRapport()),
+                        () -> assertFalse(m.estReussie()),
+                        () -> assertTrue(m.getResultats().isEmpty()),
+                        () -> assertEquals(0.0, m.calculerTauxReussite()),
+                        () -> assertThrows(UnsupportedOperationException.class, () -> m.getOperateurs().clear()),
+                        () -> assertThrows(UnsupportedOperationException.class, () -> m.getEngins().clear()),
+                        () -> assertThrows(UnsupportedOperationException.class, () -> m.getZonesObjectifs().clear()),
+                        () -> assertThrows(UnsupportedOperationException.class, () -> m.getCadetsParticipants().clear()));
+            }
+
+            @Test
+            @DisplayName("on ne termine pas une mission planifiée, on ne démarre pas deux fois")
+            void transitionsInterdites() {
+                Mission m = nouvelle(u.zones(u.mars, 0, 0));
+                assertThrows(IllegalStateException.class, m::terminer);
+                m.demarrer(null);                       // sans cadet : accepté
+                assertEquals(EtatMission.EN_COURS, m.getEtat());
+                assertThrows(IllegalStateException.class, () -> m.demarrer(Set.of()));
+                m.terminer();
+                assertThrows(IllegalStateException.class, m::terminer);
+                assertThrows(IllegalStateException.class, () -> u.agence.verifierConditionsDemarrage(m));
+            }
+
+            @Test
+            @DisplayName("un résultat incohérent est refusé (mission pas en cours, mauvaise zone, mauvais engin, mauvaise action)")
+            void resultatsRefuses() {
+                Zone z0 = u.mars.getCarte().getZone(new Position(0, 0));
+                Zone horsObjectif = u.mars.getCarte().getZone(new Position(3, 0));
+                Mission m = nouvelle(Set.of(z0));
+                Echantillon e = new Echantillon(TypeEchantillon.ROCHE, 5);
+                ResultatExploration valide = new ResultatExploration(z0, u.rover, TypeActionExploration.PRELEVEMENT, e, maintenant);
+
+                assertThrows(IllegalStateException.class, () -> m.enregistrerResultat(valide), "mission pas démarrée");
+                m.demarrer(Set.of());
+                assertAll(
+                        () -> assertThrows(NullPointerException.class, () -> m.enregistrerResultat(null)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> m.enregistrerResultat(new ResultatExploration(
+                                horsObjectif, u.rover, TypeActionExploration.PRELEVEMENT, e, maintenant))),
+                        () -> assertThrows(IllegalArgumentException.class, () -> m.enregistrerResultat(new ResultatExploration(
+                                z0, u.petitRover, TypeActionExploration.PRELEVEMENT, e, maintenant))),
+                        () -> assertThrows(IllegalArgumentException.class, () -> m.enregistrerResultat(new ResultatExploration(
+                                z0, u.drone, TypeActionExploration.PRELEVEMENT, e, maintenant))),
+                        () -> assertThrows(IllegalArgumentException.class, () -> m.enregistrerResultat(new ResultatExploration(
+                                z0, u.rover, TypeActionExploration.CARTOGRAPHIE, null, maintenant))));
+                m.enregistrerResultat(valide);
+                assertThrows(IllegalStateException.class, () -> m.enregistrerResultat(valide), "2e passage sans confirmation");
+                assertEquals(100.0, m.calculerTauxReussite());
+            }
+
+            @Test
+            @DisplayName("annuler un démarrage : seulement une mission en cours qui n'a encore rien exploré")
+            void annulerDemarrage() {
+                Zone z0 = u.mars.getCarte().getZone(new Position(0, 0));
+                Mission m = nouvelle(Set.of(z0));
+                assertThrows(IllegalStateException.class, m::annulerDemarrage, "pas encore démarrée");
+                m.demarrer(Set.of());
+                m.annulerDemarrage();
+                assertEquals(EtatMission.PLANIFIEE, m.getEtat());
+                m.demarrer(Set.of());
+                m.enregistrerResultat(new ResultatExploration(z0, u.drone, TypeActionExploration.CARTOGRAPHIE, null, maintenant));
+                assertThrows(IllegalStateException.class, m::annulerDemarrage, "elle a déjà exploré une zone");
+            }
+
+            @Test
+            @DisplayName("confirmer une réexploration : seulement sur une zone objectif déjà explorée, mission non terminée")
+            void confirmationsRefusees() {
+                Zone z0 = u.mars.getCarte().getZone(new Position(0, 0));
+                Zone autre = u.mars.getCarte().getZone(new Position(1, 0));
+                Mission m = nouvelle(Set.of(z0));
+                assertAll(
+                        () -> assertThrows(NullPointerException.class, () -> m.confirmerReexploration(null, Rover.class)),
+                        () -> assertThrows(NullPointerException.class, () -> m.confirmerReexploration(z0, null)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> m.confirmerReexploration(autre, Rover.class)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> m.confirmerReexploration(z0, Rover.class),
+                                "zone jamais explorée"));
+                z0.enregistrerExploration(Rover.class);
+                m.confirmerReexploration(z0, Rover.class);
+                assertTrue(m.reexplorationAutorisee(z0, Rover.class));
+                assertFalse(m.reexplorationAutorisee(z0, Drone.class));
+                m.demarrer(Set.of());
+                m.terminer();
+                assertThrows(IllegalStateException.class, () -> m.confirmerReexploration(z0, Rover.class));
+            }
+        }
+
+        // ------------------------------------------------------------------ agence
+        @Nested
+        @DisplayName("8.6 Agence spatiale")
+        class LimitesAgence {
+
+            @Test
+            @DisplayName("pas de doublon d'engin ni de corps céleste, pas de valeur nulle")
+            void doublons() {
+                assertAll(
+                        () -> assertThrows(IllegalArgumentException.class,
+                                () -> u.agence.ajouterEngin(new Rover(101, "Clone", new Position(0, 0), NiveauDanger.FAIBLE))),
+                        () -> assertThrows(IllegalArgumentException.class,
+                                () -> u.agence.ajouterCorpsCeleste(new CorpsCeleste("Mars", true, u.lune.getCarte()))),
+                        () -> assertThrows(NullPointerException.class, () -> u.agence.ajouterPersonne(null)),
+                        () -> assertThrows(NullPointerException.class, () -> u.agence.ajouterEngin(null)),
+                        () -> assertThrows(NullPointerException.class, () -> u.agence.ajouterCorpsCeleste(null)),
+                        () -> assertThrows(NullPointerException.class, () -> u.agence.planifierMission(null)),
+                        () -> assertThrows(NullPointerException.class, () -> u.agence.lancerMissionSuivante(null)));
+            }
+
+            @Test
+            @DisplayName("planifier : mission déjà démarrée, déjà planifiée, corps ou engin inconnu → refus")
+            void planificationsRefusees() {
+                Mission planifiee = u.planifier("Une fois", 1, u.mars, Set.of(u.opRover), Set.of(u.rover), u.zones(u.mars, 0, 0));
+                Mission demarree = new Mission("Démarrée", maintenant, 1, u.mars, u.directeur,
+                        Set.of(u.opRover), Set.of(u.rover), u.zones(u.mars, 0, 0));
+                demarree.demarrer(Set.of());
+                CorpsCeleste inconnu = new CorpsCeleste("Europe", false, u.lune.getCarte());
+                Rover roverInconnu = new Rover(999, "Fantôme", new Position(0, 0), NiveauDanger.EXTREME);
+                assertAll(
+                        () -> assertThrows(IllegalArgumentException.class, () -> u.agence.planifierMission(planifiee)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> u.agence.planifierMission(demarree)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> u.agence.planifierMission(new Mission("Europe",
+                                maintenant, 1, inconnu, u.directeur, Set.of(u.opRover), Set.of(u.rover), u.zones(u.lune, 0, 0)))),
+                        () -> assertThrows(IllegalArgumentException.class, () -> u.agence.planifierMission(new Mission("Fantôme",
+                                maintenant, 1, u.mars, u.directeur, Set.of(u.opRover), Set.of(roverInconnu), u.zones(u.mars, 0, 0)))));
+            }
+
+            @Test
+            @DisplayName("promotion refusée : cadet pas prêt, cadet inconnu, tuteur en mission")
+            void promotionsRefusees() throws Exception {
+                Cadet pasPret = new Cadet(20, "Roux", "Emma", Genre.FEMININ, "06", u.opRover);
+                u.agence.ajouterPersonne(pasPret);
+                assertThrows(IllegalStateException.class, () -> u.agence.promouvoirCadet(pasPret));
+                assertThrows(NullPointerException.class, () -> u.agence.promouvoirCadet(null));
+
+                Cadet inconnu = new Cadet(21, "Blanc", "Hugo", Genre.MASCULIN, "06", u.opRover);
+                for (int i = 0; i < 3; i++) inconnu.enregistrerMissionReussie();
+                assertThrows(IllegalArgumentException.class, () -> u.agence.promouvoirCadet(inconnu));
+
+                Cadet pret = new Cadet(22, "Noir", "Léa", Genre.FEMININ, "06", u.opDrone);
+                u.agence.ajouterPersonne(pret);
+                for (int i = 0; i < 3; i++) pret.enregistrerMissionReussie();
+                u.planifier("Occupe le tuteur", 1, u.mars, Set.of(u.opDrone), Set.of(u.drone), u.zones(u.mars, 0, 0, 1, 0));
+                Future<?> f = u.agence.lancerMissionSuivante(simulateur(1.0, 0.0, 300)).orElseThrow();
+                assertThrows(IllegalStateException.class, () -> u.agence.promouvoirCadet(pret), "tuteur en mission");
+                f.get(5, TimeUnit.SECONDS);
+            }
+
+            @Test
+            @DisplayName("changer de tuteur : cadet et tuteur doivent être enregistrés")
+            void changerTuteurInconnu() {
+                Cadet emma = new Cadet(20, "Roux", "Emma", Genre.FEMININ, "06", u.opRover);
+                u.agence.ajouterPersonne(emma);
+                Operateur inconnu = new Operateur(90, "X", "Y", Genre.AUTRE, "06", Set.of(Competence.ENERGIE));
+                assertThrows(IllegalArgumentException.class, () -> u.agence.changerTuteur(emma, inconnu));
+                assertThrows(NullPointerException.class, () -> u.agence.changerTuteur(null, u.opDrone));
+                assertThrows(NullPointerException.class, () -> u.agence.changerTuteur(emma, null));
+            }
+
+            @Test
+            @DisplayName("listes de l'agence : triées, complètes, non modifiables ; corps inconnu refusé")
+            void listesAgence() {
+                assertEquals(List.of(101, 102, 103), u.agence.getEngins().stream().map(Engin::getId).toList());
+                assertEquals(List.of("Lune", "Mars"), u.agence.getCorpsCelestes().stream().map(CorpsCeleste::getNom).toList());
+                assertEquals(List.of(1, 10, 11, 12), u.agence.getPersonnes().stream().map(Personne::getId).toList());
+                assertTrue(u.agence.getMissions().isEmpty());
+                assertTrue(u.agence.getMissionsPlanifiees().isEmpty());
+                assertTrue(u.agence.getMissionsTermineesParBudget().isEmpty());
+                assertThrows(UnsupportedOperationException.class, () -> u.agence.getMissions().add(null));
+                CorpsCeleste inconnu = new CorpsCeleste("Titan", true, u.lune.getCarte());
+                assertThrows(IllegalArgumentException.class, () -> u.agence.getZonesExploreesParInteret(inconnu));
+                assertEquals(3, u.agence.getEnginsParEtat().get(EtatEngin.DISPONIBLE).size());
+                assertEquals(3, u.agence.getOperateursDisponibles().size());
+                assertTrue(u.agence.getOperateursOccupes().isEmpty());
+            }
+
+            @Test
+            @DisplayName("si le simulateur refuse la mission, tout est remis en état et la mission peut repartir")
+            void simulateurFerme() throws Exception {
+                Mission m = u.planifier("Refusée", 1, u.mars, Set.of(u.opRover), Set.of(u.rover), u.zones(u.mars, 0, 0));
+                SimulateurMission ferme = simulateur(1.0, 0.0);
+                ferme.close();
+                assertThrows(java.util.concurrent.RejectedExecutionException.class,
+                        () -> u.agence.lancerMissionSuivante(ferme));
+                assertEquals(EtatMission.PLANIFIEE, m.getEtat(), "la mission n'est pas bloquée « en cours »");
+                assertTrue(u.opRover.estDisponible());
+                assertTrue(u.rover.estDisponible());
+                lancerEtAttendre(simulateur(1.0, 0.0));
+                assertEquals(EtatMission.TERMINEE, m.getEtat());
+            }
+        }
+
+        // ------------------------------------------------------------------ simulation
+        @Nested
+        @DisplayName("8.7 Simulation : réglages et incidents")
+        class LimitesSimulation {
+
+            @Test
+            @DisplayName("réglages invalides refusés ; réglages par défaut cohérents")
+            void configuration() {
+                assertAll(
+                        () -> assertThrows(IllegalArgumentException.class, () -> new ConfigurationSimulation(-1, 0.5, 0.5, 0.5, 1, 1)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new ConfigurationSimulation(1, 1.5, 0.5, 0.5, 1, 1)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new ConfigurationSimulation(1, 0.5, -0.1, 0.5, 1, 1)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new ConfigurationSimulation(1, 0.5, 0.5, Double.NaN, 1, 1)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new ConfigurationSimulation(1, 0.5, 0.5, 0.5, 1, 0)),
+                        () -> assertThrows(NullPointerException.class, () -> new SimulateurMission(null)));
+                ConfigurationSimulation defaut = ConfigurationSimulation.parDefaut();
+                assertEquals(AgenceSpatiale.MAX_MISSIONS_SIMULTANEES, defaut.nombreThreads());
+                assertEquals(0.80, defaut.probabiliteExploration());
+                assertEquals(0.10, defaut.probabilitePanne());
+            }
+
+            @Test
+            @DisplayName("lancer une simulation sans mission ou sans fonction de fin est refusé")
+            void lancementSansArgument() {
+                SimulateurMission s = simulateur(1.0, 0.0);
+                Mission m = new Mission("X", maintenant, 1, u.mars, u.directeur, Set.of(u.opRover), Set.of(u.rover), u.zones(u.mars, 0, 0));
+                assertThrows(NullPointerException.class, () -> s.lancerSimulation(null, fin -> { }));
+                assertThrows(NullPointerException.class, () -> s.lancerSimulation(m, null));
+            }
+
+            @Test
+            @DisplayName("découverte de vie : l'intérêt de la zone explorée passe à 10")
+            void decouverteDeVie() throws Exception {
+                Zone z = u.mars.getCarte().getZone(new Position(1, 0));   // intérêt de départ : 3
+                assertTrue(z.getInteretScientifique() < 10);
+                u.planifier("Vie !", 1, u.mars, Set.of(u.opRover), Set.of(u.rover), Set.of(z));
+                SimulateurMission avecVie = new SimulateurMission(new ConfigurationSimulation(10, 1.0, 0.0, 1.0, 42L, 3));
+                simulateurs.add(avecVie);
+                lancerEtAttendre(avecVie);
+                assertEquals(10, z.getInteretScientifique());
+            }
+
+            @Test
+            @DisplayName("mission annulée en plein vol : elle est clôturée et ses ressources libérées")
+            void annulation() throws Exception {
+                Mission m = u.planifier("Annulée", 1, u.mars, Set.of(u.opRover), Set.of(u.rover), u.zones(u.mars, 0, 0, 1, 0, 2, 0));
+                Future<?> f = u.agence.lancerMissionSuivante(simulateur(1.0, 0.0, 500)).orElseThrow();
+                assertTrue(f.cancel(true));                              // interrompt le thread de simulation
+                assertThrows(java.util.concurrent.CancellationException.class, f::get);
+                attendreFin(m);
+                assertEquals(0, m.getRapport().getNbZonesExplorees(), "interrompue avant toute exploration");
+                assertTrue(u.opRover.estDisponible());
+                assertTrue(u.rover.estDisponible());
+            }
+
+            @Test
+            @DisplayName("erreur pendant la simulation : la mission est quand même clôturée, l'erreur remonte au main")
+            void erreurPendantLaSimulation() throws Exception {
+                Mission m = u.planifier("Accident", 1, u.mars, Set.of(u.opRover), Set.of(u.rover), u.zones(u.mars, 0, 0));
+                Future<?> f = u.agence.lancerMissionSuivante(simulateur(1.0, 0.0, 300)).orElseThrow();
+                u.rover.mettreEnPanne();                 // panne soudaine : le rover ne peut plus se déplacer
+                var erreur = assertThrows(java.util.concurrent.ExecutionException.class, () -> f.get(5, TimeUnit.SECONDS));
+                assertInstanceOf(IllegalStateException.class, erreur.getCause());
+                assertEquals(EtatMission.TERMINEE, m.getEtat());
+                assertNotNull(m.getRapport());
+                assertTrue(u.opRover.estDisponible());
+                assertEquals(EtatEngin.EN_PANNE, u.rover.getEtat());
+            }
+
+            @Test
+            @DisplayName("fermer le simulateur alors que le programme est interrompu : arrêt immédiat, rien ne reste bloqué")
+            void fermetureInterrompue() throws Exception {
+                Mission m = u.planifier("Coupée", 1, u.mars, Set.of(u.opRover), Set.of(u.rover), u.zones(u.mars, 0, 0, 1, 0));
+                SimulateurMission s = simulateur(1.0, 0.0, 2000);
+                u.agence.lancerMissionSuivante(s).orElseThrow();
+                Thread.currentThread().interrupt();
+                s.close();                                // ne doit pas attendre 30 s
+                assertTrue(Thread.interrupted(), "le signal d'interruption est conservé (puis effacé ici)");
+                attendreFin(m);
+                assertTrue(u.rover.estDisponible());
+            }
+
+            private void attendreFin(Mission m) throws InterruptedException {
+                for (int i = 0; i < 100 && m.getEtat() != EtatMission.TERMINEE; i++) Thread.sleep(50);
+                assertEquals(EtatMission.TERMINEE, m.getEtat());
+                for (int i = 0; i < 100 && !u.rover.estDisponible() && u.rover.getEtat() != EtatEngin.EN_PANNE; i++) Thread.sleep(50);
+            }
+        }
+
+        // ------------------------------------------------------------------ rapport et persistance
+        @Nested
+        @DisplayName("8.8 Rapport de mission et base H2")
+        class LimitesRapport {
+
+            @Test
+            @DisplayName("un rapport refuse les compteurs négatifs, un budget invalide et les valeurs nulles")
+            void rapportInvalide() {
+                assertAll(
+                        () -> assertThrows(IllegalArgumentException.class, () -> new RapportMission("M", maintenant, "Mars", -1, 0, 0, true, 1)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new RapportMission("M", maintenant, "Mars", 0, -1, 0, true, 1)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new RapportMission("M", maintenant, "Mars", 0, 0, -1, true, 1)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new RapportMission("M", maintenant, "Mars", 0, 0, 0, true, -1)),
+                        () -> assertThrows(IllegalArgumentException.class, () -> new RapportMission("M", maintenant, "Mars", 0, 0, 0, true, Double.NaN)),
+                        () -> assertThrows(NullPointerException.class, () -> new RapportMission(null, maintenant, "Mars", 0, 0, 0, true, 1)),
+                        () -> assertThrows(NullPointerException.class, () -> new RapportMission("M", null, "Mars", 0, 0, 0, true, 1)),
+                        () -> assertThrows(NullPointerException.class, () -> new RapportMission("M", maintenant, null, 0, 0, 0, true, 1)));
+            }
+
+            @Test
+            @DisplayName("un rapport rend exactement ce qu'on lui a donné")
+            void accesseursRapport() {
+                RapportMission r = new RapportMission("Apollo", maintenant, "Lune", 3, 2, 17, false, 99);
+                assertAll(
+                        () -> assertNull(r.getId(), "pas encore enregistré"),
+                        () -> assertEquals("Apollo", r.getNomMission()),
+                        () -> assertEquals(maintenant, r.getDateCloture()),
+                        () -> assertEquals("Lune", r.getNomCorpsCeleste()),
+                        () -> assertEquals(3, r.getNbZonesExplorees()),
+                        () -> assertEquals(2, r.getNbEchantillons()),
+                        () -> assertEquals(17, r.getInteretScientifiqueTotal()),
+                        () -> assertFalse(r.isReussite()),
+                        () -> assertEquals(99, r.getBudget()));
+            }
+
+            @Test
+            @DisplayName("base H2 : enregistrer deux fois met à jour, une erreur annule tout, le null est refusé")
+            void repositoryCasLimites() {
+                String corps = "Encelade-" + System.nanoTime();
+                try (RapportMissionRepository repo = new RapportMissionRepository()) {
+                    RapportMission r = new RapportMission("Double", maintenant, corps, 1, 1, 1, true, 10);
+                    repo.enregistrer(r);
+                    RapportMission relu = repo.trouverParCorpsCeleste(corps).get(0);
+                    repo.enregistrer(relu);                                    // id déjà connu : mise à jour
+                    assertEquals(1, repo.trouverParCorpsCeleste(corps).size(), "pas de doublon");
+
+                    RapportMission tropLong = new RapportMission("x".repeat(300), maintenant, corps, 0, 0, 0, false, 0);
+                    assertThrows(RuntimeException.class, () -> repo.enregistrer(tropLong));   // nom > 255 caractères
+                    assertEquals(1, repo.trouverParCorpsCeleste(corps).size(), "la transaction a été annulée");
+
+                    assertThrows(NullPointerException.class, () -> repo.enregistrer(null));
+                    assertThrows(NullPointerException.class, () -> repo.trouverParCorpsCeleste(null));
+                    assertTrue(repo.trouverParCorpsCeleste("Corps-qui-n-existe-pas-" + System.nanoTime()).isEmpty());
+                    repo.close();
+                    repo.close();                                              // fermer deux fois ne plante pas
+                }
+            }
+        }
+    }
 }
