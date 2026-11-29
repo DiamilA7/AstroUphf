@@ -5,6 +5,7 @@ import fr.astrouphf.engins.Deplacable;
 import fr.astrouphf.engins.Engin;
 import fr.astrouphf.engins.Preleveur;
 import fr.astrouphf.exploration.ResultatExploration;
+import fr.astrouphf.missions.EtatMission;
 import fr.astrouphf.missions.Mission;
 import fr.astrouphf.monde.Zone;
 
@@ -17,7 +18,9 @@ import java.util.Random;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
 /** Exécute les missions en parallèle sans bloquer le programme principal. */
@@ -34,7 +37,18 @@ public class SimulateurMission implements AutoCloseable {
     public Future<?> lancerSimulation(Mission mission, Consumer<Mission> callbackFin) {
         Objects.requireNonNull(mission);
         Objects.requireNonNull(callbackFin);
-        return executor.submit(() -> {
+        // La clôture (fin de mission + libération des ressources) doit avoir lieu une fois et une seule,
+        // que la simulation se termine, échoue, ou soit annulée avant même d'avoir commencé.
+        AtomicBoolean cloturee = new AtomicBoolean(false);
+        Runnable cloturer = () -> {
+            if (cloturee.compareAndSet(false, true)) {
+                if (mission.getEtat() == EtatMission.EN_COURS) {
+                    mission.terminer();
+                }
+                callbackFin.accept(mission);
+            }
+        };
+        FutureTask<Void> tache = new FutureTask<>(() -> {
             RuntimeException erreur = null;
             try {
                 simuler(mission);
@@ -44,13 +58,18 @@ public class SimulateurMission implements AutoCloseable {
             } catch (RuntimeException exception) {
                 erreur = exception;
             } finally {
-                if (mission.getEtat() == fr.astrouphf.missions.EtatMission.EN_COURS) {
-                    mission.terminer();
-                }
-                callbackFin.accept(mission);
+                cloturer.run();
             }
             if (erreur != null) throw erreur;
-        });
+            return null;
+        }) {
+            @Override
+            protected void done() {
+                if (isCancelled()) cloturer.run();   // annulée avant d'avoir tourné : on clôture quand même
+            }
+        };
+        executor.execute(tache);
+        return tache;
     }
 
     private void simuler(Mission mission) throws InterruptedException {
