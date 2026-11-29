@@ -113,6 +113,18 @@ public class Mission {
         etat = EtatMission.EN_COURS;
     }
 
+    /**
+     * Annule un démarrage qui n'a pas pu aller jusqu'à la simulation (simulateur indisponible) :
+     * la mission redevient planifiée, comme si elle n'avait jamais été lancée.
+     */
+    public synchronized void annulerDemarrage() {
+        if (etat != EtatMission.EN_COURS || !resultats.isEmpty()) {
+            throw new IllegalStateException("Seule une mission démarrée sans aucun résultat peut être annulée.");
+        }
+        cadetsParticipants.clear();
+        etat = EtatMission.PLANIFIEE;
+    }
+
     /** Ajoute uniquement un résultat réussi ; les tentatives ratées ne passent jamais ici. */
     public synchronized void enregistrerResultat(ResultatExploration resultat) {
         Objects.requireNonNull(resultat);
