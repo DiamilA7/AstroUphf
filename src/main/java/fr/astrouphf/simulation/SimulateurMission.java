@@ -10,6 +10,7 @@ import fr.astrouphf.monde.Zone;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
@@ -61,7 +62,12 @@ public class SimulateurMission implements AutoCloseable {
         long graineMission = configuration.graineAleatoire() + mission.getNom().hashCode();
         Random random = new Random(graineMission);
 
-        for (Zone zone : mission.getZonesObjectifs()) {
+        // Ordre fixe (par coordonnées) : avec la même graine, la simulation donne le même résultat.
+        List<Zone> zonesOrdonnees = mission.getZonesObjectifs().stream()
+                .sorted(Comparator.comparingInt((Zone z) -> z.getPosition().y())
+                        .thenComparingInt(z -> z.getPosition().x()))
+                .toList();
+        for (Zone zone : zonesOrdonnees) {
             if (random.nextDouble() > configuration.probabiliteExploration()) {
                 continue; // Échec de tentative : aucun résultat ni état d'exploration enregistré.
             }
@@ -98,7 +104,7 @@ public class SimulateurMission implements AutoCloseable {
             }
         }
 
-        for (Engin engin : mission.getEngins()) {
+        for (Engin engin : enginsOrdonnes(mission)) {
             if (random.nextDouble() < configuration.probabilitePanne()) {
                 engin.mettreEnPanne();
             }
@@ -107,7 +113,7 @@ public class SimulateurMission implements AutoCloseable {
 
     private List<Engin> trouverEnginsCompatibles(Mission mission, Zone zone) {
         List<Engin> candidats = new ArrayList<>();
-        for (Engin engin : mission.getEngins()) {
+        for (Engin engin : enginsOrdonnes(mission)) {
             if (!engin.peutAcceder(zone)) continue;
             if (engin instanceof Preleveur) candidats.add(engin);
             else if (engin instanceof Cartographe
@@ -116,6 +122,10 @@ public class SimulateurMission implements AutoCloseable {
             }
         }
         return candidats;
+    }
+
+    private static List<Engin> enginsOrdonnes(Mission mission) {
+        return mission.getEngins().stream().sorted(Comparator.comparingInt(Engin::getId)).toList();
     }
 
     @Override

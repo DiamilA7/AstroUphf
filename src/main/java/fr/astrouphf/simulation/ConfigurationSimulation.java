@@ -23,6 +23,6 @@ public record ConfigurationSimulation(
     }
 
     public static ConfigurationSimulation parDefaut() {
-        return new ConfigurationSimulation(200, 0.80, 0.10, 0.02, 42L, 2);
+        return new ConfigurationSimulation(200, 0.80, 0.10, 0.02, 42L, 3);
     }
 }
