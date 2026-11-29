@@ -1,6 +1,6 @@
 # Guide de lecture du code AstroUPHF
 
-Ce document explique les fichiers Java un par un. Le code intégral est dans `src/main/java` et `src/test/java`, et une copie concaténée est dans `TOUS_LES_FICHIERS_JAVA.md`.
+Ce document explique les fichiers Java un par un. Le code est dans `src/main/java` et les tests dans `src/test/java`. Les raisons de nos choix et nos écarts au sujet sont détaillés dans `CHOIX_DE_CONCEPTION.md`.
 
 ## 1. `personnes`
 
@@ -30,7 +30,7 @@ Hérite de `Personne`. Stocke le tuteur et le nombre de missions réussies. Il n
 Enum des trois états : disponible, en mission et en panne.
 
 ### `Deplacable.java`
-Capacité de déplacement indépendante du type concret d'engin. Tu avais proposé de placer directement `deplacer()` dans `Engin`, ce qui est cohérent pour les deux engins actuels. On conserve l'interface pour qu'un futur engin fixe puisse hériter d'`Engin` sans prétendre se déplacer.
+Capacité de déplacement indépendante du type concret d'engin. Placer directement `deplacer()` dans `Engin` aurait été cohérent pour les deux engins actuels. Nous conservons l'interface pour qu'un futur engin fixe puisse hériter d'`Engin` sans prétendre se déplacer.
 
 ### `Preleveur.java`
 Contrat d'un engin qui sait produire un résultat de prélèvement. Le résultat contient l'échantillon.
@@ -109,7 +109,7 @@ Registre central des personnes, engins, corps célestes et missions. Elle vérif
 
 Elle libère les ressources à la fin, met à jour les cadets ayant participé à une mission réussie et effectue leur promotion au troisième succès. Le cadet est remplacé par un opérateur de même identifiant, doté des compétences de son tuteur au moment de la promotion.
 
-Le maximum simultané est centralisé dans `MAX_MISSIONS_SIMULTANEES`, fixé à 2 pour cette version en raison de la contradiction repérée dans l'énoncé.
+Le maximum simultané est centralisé dans `MAX_MISSIONS_SIMULTANEES`, fixé à 3 comme dans le sujet. `lancerMissionSuivante` est `synchronized` : deux demandes simultanées ne peuvent pas dépasser cette limite.
 
 ## 7. `simulation`
 
@@ -117,7 +117,7 @@ Le maximum simultané est centralisé dans `MAX_MISSIONS_SIMULTANEES`, fixé à 
 Record qui centralise durée par zone, probabilités d'exploration, de panne, de découverte de vie, graine aléatoire et nombre de threads. Les probabilités sont validées entre 0 et 1.
 
 ### `SimulateurMission.java`
-Utilise `ExecutorService` et renvoie un `Future`. Il attend la durée calculée, tente les explorations, choisit aléatoirement un véhicule compatible, crée les résultats réussis, applique les pannes et déclenche la clôture. Les échecs ne mutent pas l'historique. Le pool est fermé dans `close()`.
+Utilise `ExecutorService` et renvoie un `Future`. Il attend la durée calculée, tente les explorations, choisit aléatoirement un véhicule compatible, crée les résultats réussis, applique les pannes et déclenche la clôture. Les échecs ne mutent pas l'historique. Les zones sont parcourues par coordonnées et les engins par identifiant : avec la même graine, la simulation donne toujours le même résultat. Le pool est fermé dans `close()` (`shutdown`, `awaitTermination`, puis `shutdownNow`).
 
 ## 8. `persistance`
 
@@ -125,7 +125,7 @@ Utilise `ExecutorService` et renvoie un `Future`. Il attend la durée calculée,
 Encapsule JPA : enregistrer, retrouver tous les rapports, retrouver les rapports d'un corps céleste. Chaque opération ouvre et ferme son `EntityManager`. La transaction est annulée en cas d'erreur.
 
 ## 9. `Main.java`
-Construit un exemple de carte, personnes, engins et mission. Il lance la simulation, attend le `Future`, puis affiche le rapport. Les affichages de démonstration restent dans `main`, pas dans les classes métier.
+Jeu de démonstration avec une graine fixe : Mars (6×6) et la Lune (5×5), deux directeurs, trois opérateurs, deux cadets, quatre engins et cinq missions. Il montre le refus d'un drone sur la Lune, le lancement de trois missions en parallèle (les suivantes attendent une place), la consultation de l'état pendant la simulation, l'attente du rapport avec un délai maximal (`Future.get(délai, unité)`), la remise en service d'un engin en panne, la promotion d'un cadet, toutes les listes demandées par le sujet et les rapports archivés. Les affichages restent dans `main`, pas dans les classes métier. Le simulateur et le repository sont ouverts dans un try-with-resources : aucun thread ne survit à la fin du programme.
 
 ## 10. Tests
 
@@ -133,5 +133,6 @@ Construit un exemple de carte, personnes, engins et mission. Il lance la simulat
 - `ZoneReexplorationTest` : une répétition sans confirmation est refusée ; avec confirmation elle est enregistrée.
 - `MissionTest` : le seuil de 70 % est testé exactement.
 - `PromotionCadetTest` : remplacement du cadet par un opérateur de même identifiant.
-- `EnginTest` : panne, remise en service et compatibilité avec le danger.
+- `EnginTest` : panne, remise en service, engin en panne non disponible, et compatibilité avec le danger en **test paramétré** (`@ParameterizedTest` + `@CsvSource`, 6 cas). Utilise `@BeforeEach`.
+- `LimiteMissionsTest` : cinq demandes de lancement **simultanées** (threads + `CountDownLatch`) ; exactement trois missions démarrent, et ce sont les plus proches dans le temps. Utilise `@BeforeEach` et `@AfterEach` (fermeture du pool).
 - `SimulateurMissionTest` : simulation asynchrone, rapport final et libération des ressources.
