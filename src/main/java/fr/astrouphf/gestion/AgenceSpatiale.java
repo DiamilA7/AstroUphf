@@ -129,8 +129,10 @@ public class AgenceSpatiale {
         try {
             return Optional.of(simulateur.lancerSimulation(suivante, this::finaliserMission));
         } catch (RuntimeException exception) {
+            // Simulateur indisponible : on remet tout dans l'état d'avant le lancement.
             suivante.getOperateurs().forEach(Operateur::libererMission);
             suivante.getEngins().forEach(Engin::libererMission);
+            suivante.annulerDemarrage();
             throw exception;
         }
     }
