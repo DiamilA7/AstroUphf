@@ -28,6 +28,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Random;
@@ -108,9 +109,9 @@ public class Main {
 
             titre("Missions planifiées (la plus proche d'abord)");
             agence.getMissionsPlanifiees().forEach(m ->
-                    System.out.printf("  %-24s %-5s lancement %s, budget %,.0f €%n",
+                    System.out.printf("  %-24s %-5s lancement %s, budget %s%n",
                             m.getNom(), m.getCorpsCeleste().getNom(),
-                            m.getDateLancement().toLocalTime().withNano(0), m.getBudget()));
+                            m.getDateLancement().toLocalTime().withNano(0), euros(m.getBudget())));
 
             // ---------- Règle de démarrage : un drone ne vole pas sans atmosphère ----------
             titre("Contrôle des règles de démarrage");
@@ -153,8 +154,8 @@ public class Main {
             titre("Missions terminées (de la plus chère à la moins chère)");
             agence.getMissionsTermineesParBudget().forEach(m -> {
                 RapportMission r = m.getRapport();
-                System.out.printf("  %-24s %,12.0f €  zones %d/%d  échantillons %d  intérêt %d  %s%n",
-                        m.getNom(), m.getBudget(), r.getNbZonesExplorees(), m.getZonesObjectifs().size(),
+                System.out.printf("  %-24s %16s  zones %d/%d  échantillons %d  intérêt %d  %s%n",
+                        m.getNom(), euros(m.getBudget()), r.getNbZonesExplorees(), m.getZonesObjectifs().size(),
                         r.getNbEchantillons(), r.getInteretScientifiqueTotal(),
                         r.isReussite() ? "RÉUSSIE" : "échouée");
             });
@@ -184,8 +185,8 @@ public class Main {
 
             titre("Carrières");
             for (DirecteurMission d : List.of(alice, bruno)) {
-                System.out.printf("  %s %s : budget des missions réussies %,.0f €%n",
-                        d.getPrenom(), d.getNom(), d.calculerBudgetMissionsReussies());
+                System.out.printf("  %s %s : budget des missions réussies %s%n",
+                        d.getPrenom(), d.getNom(), euros(d.calculerBudgetMissionsReussies()));
             }
             for (Cadet c : List.of(emma, hugo)) {
                 // Après une promotion, l'agence a remplacé le cadet par un opérateur de même id.
@@ -233,6 +234,15 @@ public class Main {
         }
         dejaVisees.addAll(choix);
         return choix;
+    }
+
+    /**
+     * Montant lisible dans toutes les consoles : « 2 500 000 euros ».
+     * (Le format français utilise une espace insécable et le symbole €,
+     * que la console Windows affiche souvent comme « ? ».)
+     */
+    private static String euros(double montant) {
+        return String.format(Locale.ROOT, "%,.0f", montant).replace(',', ' ') + " euros";
     }
 
     private static List<String> noms(List<Operateur> operateurs) {
