@@ -95,6 +95,8 @@ Enum : planifiée, en cours, terminée.
 ### `Mission.java`
 Classe concrète qui rassemble directeur, opérateurs, engins, corps céleste, zones objectifs et résultats. Elle calcule le taux de réussite sur les zones distinctes : une zone cartographiée et prélevée compte une seule fois dans le seuil de 70 %.
 
+`annulerDemarrage()` remet la mission en « planifiée » si le simulateur refuse de la lancer : elle n'est jamais bloquée « en cours ».
+
 `confirmerReexploration(zone, typeEngin)` est l'appel explicite de confirmation. Cette autorisation est consommée à l'ajout du prochain résultat réussi correspondant. Une deuxième exploration sans cette autorisation est refusée.
 
 La mission conserve une `List<ResultatExploration>` et non une `Map` à clé unique, car elle doit pouvoir conserver plusieurs résultats de même type.
@@ -117,7 +119,7 @@ Le maximum simultané est centralisé dans `MAX_MISSIONS_SIMULTANEES`, fixé à 
 Record qui centralise durée par zone, probabilités d'exploration, de panne, de découverte de vie, graine aléatoire et nombre de threads. Les probabilités sont validées entre 0 et 1.
 
 ### `SimulateurMission.java`
-Utilise `ExecutorService` et renvoie un `Future`. Il attend la durée calculée, tente les explorations, choisit aléatoirement un véhicule compatible, crée les résultats réussis, applique les pannes et déclenche la clôture. Les échecs ne mutent pas l'historique. Les zones sont parcourues par coordonnées et les engins par identifiant : avec la même graine, la simulation donne toujours le même résultat. Le pool est fermé dans `close()` (`shutdown`, `awaitTermination`, puis `shutdownNow`).
+Utilise `ExecutorService` et renvoie un `Future`. Il attend la durée calculée, tente les explorations, choisit aléatoirement un véhicule compatible, crée les résultats réussis, applique les pannes et déclenche la clôture. Les échecs ne mutent pas l'historique. Les zones sont parcourues par coordonnées et les engins par identifiant : avec la même graine, la simulation donne toujours le même résultat. Le pool est fermé dans `close()` (`shutdown`, `awaitTermination`, puis `shutdownNow`). Chaque mission est une `FutureTask` : la clôture (fin de mission + libération des ressources) a lieu une seule fois, que la simulation se termine, échoue, ou soit annulée avant même d'avoir commencé.
 
 ## 8. `persistance`
 
@@ -134,6 +136,6 @@ Jeu de démonstration avec une graine fixe : Mars (6×6) et la Lune (5×5), deux
 - `MissionTest` : le seuil de 70 % est testé exactement.
 - `PromotionCadetTest` : remplacement du cadet par un opérateur de même identifiant.
 - `EnginTest` : panne, remise en service, engin en panne non disponible, et compatibilité avec le danger en **test paramétré** (`@ParameterizedTest` + `@CsvSource`, 6 cas). Utilise `@BeforeEach`.
-- `ScenariosCompletsTest` : 38 scénarios de A à Z, rangés en 7 groupes (`@Nested`) avec des noms en français (`@DisplayName`) : personnes et carrières, engins et pannes (dont un drone qui tombe en panne puis est remis en service), règles de démarrage, lancement et délai d'attente, exploration, listes, persistance H2.
+- `ScenariosCompletsTest` : 83 tests rangés en 8 groupes. Les groupes 1 à 7 racontent des missions de A à Z ; le groupe 8 teste **tous les cas limites**, même les plus simples (chaque validation, chaque accesseur, mission annulée, simulateur fermé, base H2). Ils ont permis de trouver et corriger deux bugs : une mission refusée par le simulateur restait « en cours », et une mission annulée avant son démarrage gardait ses ressources. Détail des 7 premiers groupes (`@Nested`) avec des noms en français (`@DisplayName`) : personnes et carrières, engins et pannes (dont un drone qui tombe en panne puis est remis en service), règles de démarrage, lancement et délai d'attente, exploration, listes, persistance H2.
 - `LimiteMissionsTest` : cinq demandes de lancement **simultanées** (threads + `CountDownLatch`) ; exactement trois missions démarrent, et ce sont les plus proches dans le temps. Utilise `@BeforeEach` et `@AfterEach` (fermeture du pool).
 - `SimulateurMissionTest` : simulation asynchrone, rapport final et libération des ressources.

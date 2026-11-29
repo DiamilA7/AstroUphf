@@ -43,7 +43,7 @@ La première fois, Maven télécharge les bibliothèques (un peu long, c'est nor
 
 Le hasard utilise une graine fixe : la démonstration donne le même résultat à chaque exécution. Les rapports sont enregistrés dans `./data/astrouphf` ; supprimer le dossier `data/` remet la base à zéro.
 
-## Ce que vérifient les tests (54 tests JUnit 5)
+## Ce que vérifient les tests (99 tests JUnit 5)
 
 `ScenariosCompletsTest` raconte des missions de A à Z, rangées par thème :
 
@@ -56,8 +56,9 @@ Le hasard utilise une graine fixe : la démonstration donne le même résultat �
 | Exploration | prélèvement (rover), cartographie (drone), mission ratée, réexploration avec ou sans confirmation, même graine = même résultat |
 | Listes | missions par budget, zones triées, échantillons par type, taux d'exploration |
 | Persistance | rapport archivé en base H2 et retrouvé par corps céleste |
+| **8. Cas limites** | tous les cas d'erreur et tous les accesseurs, même les plus simples : champ vide, identifiant négatif, carte non rectangulaire, masse nulle, probabilité hors de [0, 1], mission annulée en plein vol, simulateur fermé, enregistrement en double dans la base… |
 
-Les autres classes de test couvrent chaque classe isolément, avec un test paramétré (`@ParameterizedTest`), des tests d'exception (`assertThrows`), `@BeforeEach` / `@AfterEach`, et un test de concurrence (5 demandes de lancement simultanées : jamais plus de 3 missions en cours).
+Avec ces tests, **99 % des lignes du code métier** sont exécutées (VS Code : bouton « Run Tests with Coverage » du panneau Testing ; seul `Main`, la démonstration, reste en rouge). Les autres classes de test couvrent chaque classe isolément, avec un test paramétré (`@ParameterizedTest`), des tests d'exception (`assertThrows`), `@BeforeEach` / `@AfterEach`, et un test de concurrence (5 demandes de lancement simultanées : jamais plus de 3 missions en cours).
 
 ## Organisation du code (`src/main/java/fr/astrouphf`)
 
