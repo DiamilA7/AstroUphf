@@ -134,5 +134,6 @@ Jeu de démonstration avec une graine fixe : Mars (6×6) et la Lune (5×5), deux
 - `MissionTest` : le seuil de 70 % est testé exactement.
 - `PromotionCadetTest` : remplacement du cadet par un opérateur de même identifiant.
 - `EnginTest` : panne, remise en service, engin en panne non disponible, et compatibilité avec le danger en **test paramétré** (`@ParameterizedTest` + `@CsvSource`, 6 cas). Utilise `@BeforeEach`.
+- `ScenariosCompletsTest` : 38 scénarios de A à Z, rangés en 7 groupes (`@Nested`) avec des noms en français (`@DisplayName`) : personnes et carrières, engins et pannes (dont un drone qui tombe en panne puis est remis en service), règles de démarrage, lancement et délai d'attente, exploration, listes, persistance H2.
 - `LimiteMissionsTest` : cinq demandes de lancement **simultanées** (threads + `CountDownLatch`) ; exactement trois missions démarrent, et ce sont les plus proches dans le temps. Utilise `@BeforeEach` et `@AfterEach` (fermeture du pool).
 - `SimulateurMissionTest` : simulation asynchrone, rapport final et libération des ressources.
