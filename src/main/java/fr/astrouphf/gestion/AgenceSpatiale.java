@@ -35,7 +35,7 @@ import java.util.stream.Collectors;
 /** Gestionnaire central : règles globales, affectations et promotion des cadets. */
 public class AgenceSpatiale {
 
-    public static final int MAX_MISSIONS_SIMULTANEES = 2;
+    public static final int MAX_MISSIONS_SIMULTANEES = 3;
 
     private final Map<Integer, Personne> personnes = new ConcurrentHashMap<>();
     private final Map<Integer, Engin> engins = new ConcurrentHashMap<>();
